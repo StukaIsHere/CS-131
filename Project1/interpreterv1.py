@@ -4,12 +4,14 @@ from intbase import InterpreterBase, ErrorType
 class Interpreter(InterpreterBase):
     def __init__(self, console_output=True, inp=None, trace_output=False):
         super().__init__(console_output, inp)
+        self.variables = {}
 
     def run(self, program):
         # RESET STATE
+        self.variables = {}
 
         # Parse source program
-        ast = parse_program(program)
+        ast = parse_program("[func main [] [+ 5 6]]")
 
         # Inspect program node
         # Print is for debugging purposes
@@ -31,4 +33,20 @@ class Interpreter(InterpreterBase):
 
 
     def eval_expr(self, expr):
+        if expr.elem_type == InterpreterBase.INT_NODE:
+            return expr.get("val")
+        if expr.elem_type == InterpreterBase.FCALL_NODE:
+            return self.eval_func(expr)
         return
+
+    def eval_func(self, func):
+        func_name = func.get("fn").get("name")
+
+        match func_name:
+            case "+":
+                num = func.get("args")
+                num1 = self.eval_expr(num[0])
+                num2 = self.eval_expr(num[1])
+                return num1 + num2
+            case _:
+                super().error(ErrorType.Name_ERROR, "function not supported")
