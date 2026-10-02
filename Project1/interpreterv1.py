@@ -1,7 +1,15 @@
+from operator import add, sub, mul, floordiv
 from brewparse import parse_program
 from intbase import InterpreterBase, ErrorType
 
 class Interpreter(InterpreterBase):
+    MATH_OPERATION = {
+        "+": add,
+        "-": sub,
+        "*": mul,
+        "/": floordiv
+    }
+
     def __init__(self, console_output=True, inp=None, trace_output=False):
         super().__init__(console_output, inp)
         self.variables = {}
@@ -43,10 +51,12 @@ class Interpreter(InterpreterBase):
         func_name = func.get("fn").get("name")
 
         match func_name:
-            case "+":
+            case "print":
+                return
+            case "+" | "-" | "*" | "/":
                 num = func.get("args")
                 num1 = self.eval_expr(num[0])
                 num2 = self.eval_expr(num[1])
-                return num1 + num2
+                return self.MATH_OPERATION[func_name](num1, num2)
             case _:
-                super().error(ErrorType.Name_ERROR, "function not supported")
+                super().error(ErrorType.NAME_ERROR, "function not supported")
