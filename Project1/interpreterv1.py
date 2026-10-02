@@ -36,12 +36,16 @@ class Interpreter(InterpreterBase):
         if main_func_node.get("name") != "main":
             super().error(ErrorType.NAME_ERROR, "main function not found")
 
+        check_args = main_func_node.get("args")
+        if len(check_args) > 0:
+            super().error(ErrorType.NAME_ERROR, "main function is called with arguments")
+
         body_node = main_func_node.get("body")
         self.eval_expr(body_node)
 
 
     def eval_expr(self, expr):
-        if expr.elem_type == InterpreterBase.INT_NODE:
+        if expr.elem_type == InterpreterBase.INT_NODE or expr.elem_type == InterpreterBase.STRING_NODE:
             return expr.get("val")
         if expr.elem_type == InterpreterBase.FCALL_NODE:
             return self.eval_func(expr)
@@ -66,6 +70,27 @@ class Interpreter(InterpreterBase):
                 super().output(value_as_string)
 
                 return 0
+
+            case "inputi":
+                # Make sure inputi only receives one args
+                display = func.get("args")
+                if len(display) > 1:
+                    super().error(ErrorType.NAME_ERROR, "inputi received more than one argument")
+
+                # Display argument if there is any
+                if len(display) == 1:
+                    value_to_display = self.eval_expr(string)
+                    value_as_string = str(value_to_display)
+                    super().output(value_as_string)
+                
+                # Get ionput
+                value_input = super().get_input()
+
+                # See if input is int
+                try:
+                    return int(value_input)
+                except:
+                    return 0
             
             case "+" | "-" | "*" | "/":
                 # Get the 2 args
