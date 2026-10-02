@@ -15,11 +15,11 @@ class Interpreter(InterpreterBase):
         self.variables = {}
 
     def run(self, program):
-        # RESET STATE
+        # Reset state
         self.variables = {}
 
         # Parse source program
-        ast = parse_program("[func main [] [+ 5 6]]")
+        ast = parse_program("[func main [] [print [print 5]]]")
 
         # Inspect program node
         # Print is for debugging purposes
@@ -52,11 +52,34 @@ class Interpreter(InterpreterBase):
 
         match func_name:
             case "print":
-                return
+                # Get all the args
+                strings = func.get("args")
+                value_as_string = ""
+
+                # Concat all args
+                for string in strings:
+                    value_to_concat = self.eval_expr(string)
+                    value_as_string += str(value_to_concat)
+
+                # Print end result string
+                # value_as_string += "\n"
+                super().output(value_as_string)
+
+                return 0
+            
             case "+" | "-" | "*" | "/":
+                # Get the 2 args
                 num = func.get("args")
+                if len(num) != 2:
+                    super().error(ErrorType.NAME_ERROR, "improper amount of argument received")
+
+                # Get the int value of the two args
                 num1 = self.eval_expr(num[0])
                 num2 = self.eval_expr(num[1])
+                if not isinstance(num1, int) or not isinstance(num2, int):
+                    super().error(ErrorType.TYPE_ERROR, "an arithemtic operand is not an integer")
+
                 return self.MATH_OPERATION[func_name](num1, num2)
+            
             case _:
                 super().error(ErrorType.NAME_ERROR, "function not supported")
