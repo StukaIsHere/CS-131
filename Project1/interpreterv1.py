@@ -19,7 +19,7 @@ class Interpreter(InterpreterBase):
         self.vars = {}
 
         # Parse source program
-        ast = parse_program("[func main [] [print [print 5]]]")
+        ast = parse_program(program)
 
         # Inspect program node
         # Print is for debugging purposes
@@ -65,6 +65,9 @@ class Interpreter(InterpreterBase):
         func_name = func.get("fn").get("name")
 
         match func_name:
+            case "main":
+                super().error(ErrorType.NAME_ERROR, "main cannot be called within main")
+
             case "print":
                 value_as_string = ""
 
@@ -87,11 +90,11 @@ class Interpreter(InterpreterBase):
 
                 # Display argument if there is any
                 if len(display) == 1:
-                    value_to_display = self.eval_expr(string)
+                    value_to_display = self.eval_expr(display[0])
                     value_as_string = str(value_to_display)
                     super().output(value_as_string)
                 
-                # Get ionput
+                # Get input
                 value_input = super().get_input()
 
                 # See if input is int
