@@ -12,11 +12,11 @@ class Interpreter(InterpreterBase):
 
     def __init__(self, console_output=True, inp=None, trace_output=False):
         super().__init__(console_output, inp)
-        self.variables = {}
+        self.vars = {}
 
     def run(self, program):
         # Reset state
-        self.variables = {}
+        self.vars = {}
 
         # Parse source program
         ast = parse_program("[func main [] [print [print 5]]]")
@@ -36,10 +36,12 @@ class Interpreter(InterpreterBase):
         if main_func_node.get("name") != "main":
             super().error(ErrorType.NAME_ERROR, "main function not found")
 
+        # Verify main is not called with args
         check_args = main_func_node.get("args")
         if len(check_args) > 0:
             super().error(ErrorType.NAME_ERROR, "main function is called with arguments")
 
+        # Evaluate body
         body_node = main_func_node.get("body")
         self.eval_expr(body_node)
 
@@ -47,9 +49,37 @@ class Interpreter(InterpreterBase):
     def eval_expr(self, expr):
         if expr.elem_type == InterpreterBase.INT_NODE or expr.elem_type == InterpreterBase.STRING_NODE:
             return expr.get("val")
+        
+        if expr.elem_type == InterpreterBase.QUALIFIED_NAME_NODE:
+            # Get var name
+            var_name = expr.get("name")
+
+            # Check if var is defined
+            try:
+                return self.vars[var_name]
+            except KeyError:
+                super().error(ErrorType.NAME_ERROR, "variable was not defined")
+
         if expr.elem_type == InterpreterBase.FCALL_NODE:
             return self.eval_func(expr)
-        return
+        
+        if expr.elem_type == InterpreterBase.VAR_DEF_NODE:
+            # Get var name
+            var_name = expr.get("name")
+
+            # Check if var name is already defined
+            if var_name in self.vars:
+                super.error(ErrorType.NAME_ERROR, "variable is already defined")
+
+            # Define variable and its value
+            self.vars[var_name] = self.eval_expr(expr.get("val"))
+
+            return
+        
+        if expr.elem_type == InterpreterBase.SEQ_NODE:
+            return
+        
+        super().error(ErrorType.FAULT_ERROR, "ast is unable to define type of node")
 
     def eval_func(self, func):
         func_name = func.get("fn").get("name")
@@ -89,7 +119,7 @@ class Interpreter(InterpreterBase):
                 # See if input is int
                 try:
                     return int(value_input)
-                except:
+                except ValueError:
                     return 0
             
             case "+" | "-" | "*" | "/":
