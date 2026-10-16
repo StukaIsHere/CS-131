@@ -12,11 +12,11 @@ class Interpreter(InterpreterBase):
 
     def __init__(self, console_output=True, inp=None, trace_output=False):
         super().__init__(console_output, inp)
-        self.vars = {}
+        self.functions = {}
 
     def run(self, program):
         # Reset state
-        self.vars = {}
+        self.functions = {}
 
         # Parse source program
         ast = parse_program(program)
@@ -26,14 +26,38 @@ class Interpreter(InterpreterBase):
         print(ast.get("functions"))
         functions = ast.get("functions")
 
-        # Verify there is the only function
-        if len(functions) != 1 :
-            super().error(ErrorType.NAME_ERROR, "more than one function or no function defined in body")
-            
-        main_func_node = functions[0]
+        # Load all functions
+        main_func_node = None
+        for func in functions:
+            func_name = func.get("name")
 
-        # Verify it is main function
-        if main_func_node.get("name") != "main":
+            # Check if it's the main function
+            if func_name == "main":
+                # Check it's not a duplicate
+                if main_func_node is not None:
+                    super().error(ErrorType.NAME_ERROR, "duplicate main function")
+                    
+                main_func_node = func
+                continue
+
+            # Check if the function has already been defined
+            if func_name in self.functions:
+                super().error(ErrorType.NAME_ERROR, "user-defined function was already defined")
+
+            param_list = []
+            for arg in func.get("args"):
+                arg_name = arg.get("name")
+
+                # Check it's not a duplicate
+                if arg_name in param_list:
+                    super().error(ErrorType.NAME_ERROR, "duplicate parameter name")
+                param_list.append(arg_name)
+
+            self.functions[func_name] = {"params": param_list, "body": func.get("body")}
+
+
+        # Verify there exists a main function
+        if main_func_node is None:
             super().error(ErrorType.NAME_ERROR, "main function not found")
 
         # Verify main is not called with args
