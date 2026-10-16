@@ -17,6 +17,7 @@ class Interpreter(InterpreterBase):
     def run(self, program):
         # Reset state
         self.functions = {}
+        self.variable_stack = []
 
         # Parse source program
         ast = parse_program(program)
@@ -142,7 +143,24 @@ class Interpreter(InterpreterBase):
                 return self.MATH_OPERATION[func_name](num1, num2)
             
             case _:
-                super().error(ErrorType.NAME_ERROR, "function not supported")
+                # Custom function was not defined
+                if func_name not in self.functions:
+                    super().error(ErrorType.NAME_ERROR, "function not defined")
+
+                defined_params = self.functions[func_name].get("params")
+                if len(func.get("args")) != len(defined_params):
+                    super().error(ErrorType.NAME_ERROR, "num of args does not match num of params")
+
+                self.variable_stack.append({})
+                arg_values = func.get("args")
+                for i in range(len(defined_params)):
+                    self.variable_stack[-1][defined_params[i]] = self.eval_expr(arg_values[i])
+
+                final_result = self.eval_expr(self.functions[func_name].get("body"))
+
+                self.variable_stack.pop()
+                return final_result
+
 
     def eval_qname(self, qname):
         # Get var name
@@ -150,7 +168,7 @@ class Interpreter(InterpreterBase):
         
         # Check if var is defined
         try:
-            return self.vars[var_name]
+            return self.variable_stack[-1][var_name]
         except KeyError:
             super().error(ErrorType.NAME_ERROR, "variable was not defined")
 
