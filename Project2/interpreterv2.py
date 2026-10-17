@@ -89,6 +89,12 @@ class Interpreter(InterpreterBase):
     def eval_func(self, func):
         func_name = func.get("fn").get("name")
 
+        # Evaluate the body of all variable definitions first
+        arguments = func.get("args")
+        arg_values = []
+        for argument in arguments:
+            arg_values.append(self.eval_expr(argument))
+
         match func_name:
             case "main":
                 super().error(ErrorType.NAME_ERROR, "main cannot be called within main")
@@ -97,9 +103,8 @@ class Interpreter(InterpreterBase):
                 value_as_string = ""
 
                 # Concat all args
-                for string in func.get("args"):
-                    value_to_concat = self.eval_expr(string)
-                    value_as_string += str(value_to_concat)
+                for string in arg_values:
+                    value_as_string += str(string)
 
                 # Print end result string
                 # value_as_string += "\n"
@@ -109,13 +114,12 @@ class Interpreter(InterpreterBase):
 
             case "inputi":
                 # Make sure inputi only receives one args
-                display = func.get("args")
-                if len(display) > 1:
+                if len(arg_values) > 1:
                     super().error(ErrorType.NAME_ERROR, "inputi received more than one argument")
 
                 # Display argument if there is any
-                if len(display) == 1:
-                    value_to_display = self.eval_expr(display[0])
+                if len(arg_values) == 1:
+                    value_to_display = arg_values[0]
                     value_as_string = str(value_to_display)
                     super().output(value_as_string)
                 
@@ -130,35 +134,35 @@ class Interpreter(InterpreterBase):
             
             case "+" | "-" | "*" | "/":
                 # Get the 2 args
-                num = func.get("args")
-                if len(num) != 2:
+                if len(arg_values) != 2:
                     super().error(ErrorType.NAME_ERROR, "improper amount of argument received")
 
                 # Get the int value of the two args
-                num1 = self.eval_expr(num[0])
-                num2 = self.eval_expr(num[1])
-                if not isinstance(num1, int) or not isinstance(num2, int):
+                if not isinstance(arg_values[0], int) or not isinstance(arg_values[1], int):
                     super().error(ErrorType.TYPE_ERROR, "an arithemtic operand is not an integer")
 
-                return self.MATH_OPERATION[func_name](num1, num2)
+                return self.MATH_OPERATION[func_name](arg_values[0], arg_values[1])
             
             case _:
                 # Custom function was not defined
                 if func_name not in self.functions:
                     super().error(ErrorType.NAME_ERROR, "function not defined")
 
+                # Check: makes sure arguments equal number of parameters
                 defined_params = self.functions[func_name].get("params")
-                if len(func.get("args")) != len(defined_params):
+                if len(arg_values) != len(defined_params):
                     super().error(ErrorType.NAME_ERROR, "num of args does not match num of params")
 
-                self.variable_stack.append({})
-                arg_values = func.get("args")
+                # Buillding up new scope
+                param_dict = {}
                 for i in range(len(defined_params)):
-                    self.variable_stack[-1][defined_params[i]] = self.eval_expr(arg_values[i])
+                    param_dict[defined_params[i]] = arg_values[i]
 
+                saved_scope = self.variable_stack
+                self.variable_stack = [param_dict]
                 final_result = self.eval_expr(self.functions[func_name].get("body"))
+                self.variable_stack = saved_scope
 
-                self.variable_stack.pop()
                 return final_result
 
 
@@ -166,26 +170,31 @@ class Interpreter(InterpreterBase):
         # Get var name
         var_name = qname.get("name")
         
-        # Check if var is defined
-        try:
-            return self.variable_stack[-1][var_name]
-        except KeyError:
-            super().error(ErrorType.NAME_ERROR, "variable was not defined")
+        # Check if var is defined in current or previous scope
+        for variables in reversed(self.variable_stack):
+            if var_name in variables:
+                return variables[var_name]
+
+        # If here now, that means var was not defined    
+        super().error(ErrorType.NAME_ERROR, "variable was not defined")
 
     def eval_vardef(self, vardef):
         # Get var name
         var_name = vardef.get("name")
         
         # Check if var name is already defined
-        if var_name in self.vars:
+        if var_name in self.variable_stack[-1]:
             super().error(ErrorType.NAME_ERROR, "variable is already defined")
         
         # Define variable and its value
-        self.vars[var_name] = self.eval_expr(vardef.get("val"))
+        self.variable_stack[-1][var_name] = self.eval_expr(vardef.get("val"))
         
         return
     
     def eval_seq(self, seq):
+        # Create a new scope for variables
+        self.variable_stack.append({})
+
         # Evaluate all variable definitions
         for var_def_node in seq.get("vars"):
             self.eval_expr(var_def_node)
@@ -194,6 +203,9 @@ class Interpreter(InterpreterBase):
         # Evaluate the body
         for expr in seq.get("exprs"):
             result = self.eval_expr(expr)
+
+        # About to exit scope, pop the current scope of variables
+        self.variable_stack.pop()
 
         # Return the result of the last expression
         return result
