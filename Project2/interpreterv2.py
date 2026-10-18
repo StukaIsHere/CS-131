@@ -1,13 +1,19 @@
-from operator import add, sub, mul, floordiv
+import operator
 from brewparse import parse_program
 from intbase import InterpreterBase, ErrorType
 
 class Interpreter(InterpreterBase):
     MATH_OPERATION = {
-        "+": add,
-        "-": sub,
-        "*": mul,
-        "/": floordiv
+        "+": operator.add,
+        "-": operator.sub,
+        "*": operator.mul,
+        "/": operator.floordiv,
+        "==": operator.eq,
+        "!=": operator.ne,
+        "<": operator.lt,
+        "<=": operator.le,
+        ">": operator.gt,
+        ">=": operator.ge
     }
 
     def __init__(self, console_output=True, inp=None, trace_output=False):
@@ -17,6 +23,16 @@ class Interpreter(InterpreterBase):
     def run(self, program):
         # Reset state
         self.functions = {}
+        # How variable stacks and socpes should work:
+        # Every time a new function that uses variables is evaluated (right now
+        # it's only seq), a new scope is added. Inner scopes should be able to access
+        # variable defintions in outer scopes
+        # Every time there is new call to a user defined function, it's swaps to a new stack
+        # (and also addes a new scope). Think of it like this: whenever we make a call to a
+        # new function, we're no longer operating in the same realm as the previous function.
+        # This makes sennse if we have lots of coding experience because remember that in
+        # user defined functions, we can only access parameter values and variables we define
+        # in the function.
         self.variable_stack = []
 
         # Parse source program
@@ -33,13 +49,8 @@ class Interpreter(InterpreterBase):
             func_name = func.get("name")
 
             # Check if it's the main function
-            if func_name == "main":
-                # Check it's not a duplicate
-                if main_func_node is not None:
-                    super().error(ErrorType.NAME_ERROR, "duplicate main function")
-                    
+            if func_name == "main":                    
                 main_func_node = func
-                continue
 
             # Check if the function has already been defined
             if func_name in self.functions:
@@ -73,7 +84,7 @@ class Interpreter(InterpreterBase):
 
     def eval_expr(self, expr):
         match expr.elem_type:
-            case InterpreterBase.INT_NODE | InterpreterBase.STRING_NODE:
+            case InterpreterBase.INT_NODE | InterpreterBase.STRING_NODE | Interpreter.BOOL_NODE:
                 return expr.get("val")
             case InterpreterBase.QUALIFIED_NAME_NODE:
                 return self.eval_qname(expr)
@@ -83,34 +94,50 @@ class Interpreter(InterpreterBase):
                 return self.eval_vardef(expr)
             case InterpreterBase.SEQ_NODE:
                 return self.eval_seq(expr)
+            case InterpreterBase.IF_NODE:
+                return self.eval_if(expr)
+            case InterpreterBase.NOT_NODE:
+                return self.eval_not(expr)
             case _:
                 super().error(ErrorType.FAULT_ERROR, "ast is unable to define type of node")
 
     def eval_func(self, func):
-        func_name = func.get("fn").get("name")
-
-        # Evaluate the body of all variable definitions first
+        # Evaluate the body of all variable definitions first as required by spec
         arguments = func.get("args")
         arg_values = []
         for argument in arguments:
             arg_values.append(self.eval_expr(argument))
 
-        match func_name:
-            case "main":
-                super().error(ErrorType.NAME_ERROR, "main cannot be called within main")
+        # Check that the call is not a computed call
+        func_fn_check = func.get("fn")
+        if func_fn_check.elem_type != InterpreterBase.QUALIFIED_NAME_NODE:
+            super().error(ErrorType.TYPE_ERROR, "interpreter currently does not support computed call")
+        
+        # Check that a variable name is not called as a function
+        func_name = func_fn_check.get("name")
+        for scope in self.variable_stack:
+            if func_name in scope:
+                super().error(ErrorType.TYPE_ERROR, "variable cannot be called as function")
 
+        match func_name:
             case "print":
                 value_as_string = ""
 
                 # Concat all args
                 for string in arg_values:
-                    value_as_string += str(string)
+                    if type(string) is bool:
+                        if string:
+                            value_as_string += "#t"
+                        else:
+                            value_as_string += "#f"
+                    else:
+                        value_as_string += str(string)
 
                 # Print end result string
                 # value_as_string += "\n"
                 super().output(value_as_string)
 
-                return 0
+                return True
 
             case "inputi":
                 # Make sure inputi only receives one args
@@ -126,21 +153,82 @@ class Interpreter(InterpreterBase):
                 # Get input
                 value_input = super().get_input()
 
+                # Raise TypeError if input is none
+                if value_input is None:
+                    super().error(ErrorType.TYPE_ERROR, "inputi cannot receive no input")
+
                 # See if input is int
                 try:
                     return int(value_input)
                 except ValueError:
                     return 0
+
+            case "inputs":
+                # Make sure inputi only receives one args
+                if len(arg_values) > 1:
+                    super().error(ErrorType.NAME_ERROR, "inputs received more than one argument")
             
-            case "+" | "-" | "*" | "/":
+                # Display argument if there is any
+                if len(arg_values) == 1:
+                    value_to_display = arg_values[0]
+                    value_as_string = str(value_to_display)
+                    super().output(value_as_string)
+                            
+                # Get input
+                value_input = super().get_input()
+            
+                # Return none if input is none, otherwise return input as string
+                if value_input is None:
+                    return None
+                else:
+                    return str(value_input)
+            
+            case "+":
+                # Get the 2 args
+                if len(arg_values) != 2:
+                    super().error(ErrorType.NAME_ERROR, "improper amount of argument received")
+                
+                # Function: Both are ints, add the int values together
+                if type(arg_values[0]) is int and type(arg_values[1]) is int:
+                    return self.MATH_OPERATION["+"](arg_values[0], arg_values[1])
+
+                # Function, both are strings, concatenate both strings together
+                if type(arg_values[0]) is str and type(arg_values[1]) is str:
+                    return arg_values[0] + arg_values[1]
+                
+        
+            case "-" | "*" | "/":
                 # Get the 2 args
                 if len(arg_values) != 2:
                     super().error(ErrorType.NAME_ERROR, "improper amount of argument received")
 
                 # Get the int value of the two args
-                if not isinstance(arg_values[0], int) or not isinstance(arg_values[1], int):
+                if type(arg_values[0]) is not int or type(arg_values[1]) is not int:
                     super().error(ErrorType.TYPE_ERROR, "an arithemtic operand is not an integer")
 
+                return self.MATH_OPERATION[func_name](arg_values[0], arg_values[1])
+
+            case "==" | "!=":
+                if len(arg_values) != 2:
+                    super().error(ErrorType.NAME_ERROR, "improper amount of argument received")
+
+                if type(arg_values[0]) is not type(arg_values[1]) or (
+                    type(arg_values[0]) is not int and type(arg_values[0]) is not str 
+                    and type(arg_values[0]) is not bool):
+                    super().error(ErrorType.TYPE_ERROR, "arguments are not the same type or " \
+                        "comparison is not supported for this type of args")
+
+                return self.MATH_OPERATION[func_name](arg_values[0], arg_values[1])
+
+            case "<" | "<=" | ">" | ">=":
+                if len(arg_values) != 2:
+                    super().error(ErrorType.NAME_ERROR, "improper amount of argument received")
+            
+                if type(arg_values[0]) is not type(arg_values[1]) or (
+                    type(arg_values[0]) is not int and type(arg_values[0]) is not str ):
+                    super().error(ErrorType.TYPE_ERROR, "arguments are not the same type or " \
+                        "comparison is not supported for this type of args")
+            
                 return self.MATH_OPERATION[func_name](arg_values[0], arg_values[1])
             
             case _:
@@ -153,7 +241,7 @@ class Interpreter(InterpreterBase):
                 if len(arg_values) != len(defined_params):
                     super().error(ErrorType.NAME_ERROR, "num of args does not match num of params")
 
-                # Buillding up new scope
+                # Create a new scope for function
                 param_dict = {}
                 for i in range(len(defined_params)):
                     param_dict[defined_params[i]] = arg_values[i]
@@ -209,3 +297,27 @@ class Interpreter(InterpreterBase):
 
         # Return the result of the last expression
         return result
+
+    def eval_if(self, if_state):
+        # Evaluate the condition statement
+        cond_result = self.eval_expr(if_state.get("cond"))
+
+        # Check: if statement must evaluate to true or false
+        if type(cond_result) is not bool:
+            super().error(ErrorType.TYPE_ERROR, "if statement must evaluate to a boolean")
+
+        # Evaluate the appropriate statement based on result of condition statement
+        if cond_result:
+            return self.eval_expr(if_state.get("then_expr"))
+        else:
+            return self.eval_expr(if_state.get("else_expr"))
+
+    def eval_not(self, not_state):
+        # Evaluate the condition statement
+        cond_result = self.eval_expr(not_state.get("op1"))
+
+        # Check: if statement must evaluate to true or false
+        if type(cond_result) is not bool:
+            super().error(ErrorType.TYPE_ERROR, "if statement must evaluate to a boolean")
+
+        return not cond_result
