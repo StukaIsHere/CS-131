@@ -195,6 +195,10 @@ class Interpreter(InterpreterBase):
                 # Function, both are strings, concatenate both strings together
                 if type(arg_values[0]) is str and type(arg_values[1]) is str:
                     return arg_values[0] + arg_values[1]
+
+                # Error: "+" has operands that are not both ints or not both strings
+                super().error(ErrorType.TYPE_ERROR, "add operator can only either add ints or " \
+                "concatenate strings")
                 
         
             case "-" | "*" | "/":
