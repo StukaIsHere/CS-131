@@ -147,7 +147,16 @@ class Interpreter(InterpreterBase):
                 # Display argument if there is any
                 if len(arg_values) == 1:
                     value_to_display = arg_values[0]
-                    value_as_string = str(value_to_display)
+
+                    # Manually convert boolean values to respective string values
+                    if type(value_to_display) is bool:
+                        if value_to_display:
+                            value_as_string = "#t"
+                        else:
+                            value_as_string = "#f"
+                    else:
+                        value_as_string = str(value_to_display)
+
                     super().output(value_as_string)
                 
                 # Get input
@@ -167,19 +176,28 @@ class Interpreter(InterpreterBase):
                 # Make sure inputi only receives one args
                 if len(arg_values) > 1:
                     super().error(ErrorType.NAME_ERROR, "inputs received more than one argument")
-            
+
                 # Display argument if there is any
                 if len(arg_values) == 1:
-                    value_to_display = arg_values[0]
-                    value_as_string = str(value_to_display)
+                    value_to_display = arg_values[0]    
+            
+                    # Manually convert boolean values to respective string values
+                    if type(value_to_display) is bool:
+                        if value_to_display:
+                            value_as_string = "#t"
+                        else:
+                            value_as_string = "#f"
+                    else:
+                        value_as_string = str(value_to_display)
+                
                     super().output(value_as_string)
                             
                 # Get input
                 value_input = super().get_input()
             
-                # Return none if input is none, otherwise return input as string
+                # Return empty string if input is none, otherwise return input as string
                 if value_input is None:
-                    return None
+                    return ""
                 else:
                     return str(value_input)
             
@@ -322,6 +340,6 @@ class Interpreter(InterpreterBase):
 
         # Check: if statement must evaluate to true or false
         if type(cond_result) is not bool:
-            super().error(ErrorType.TYPE_ERROR, "if statement must evaluate to a boolean")
+            super().error(ErrorType.TYPE_ERROR, "statement must evaluate to a boolean")
 
         return not cond_result
