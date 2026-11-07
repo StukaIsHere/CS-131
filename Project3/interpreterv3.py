@@ -86,6 +86,8 @@ class Interpreter(InterpreterBase):
                 return expr.get("val")
             case InterpreterBase.QUALIFIED_NAME_NODE:
                 return self.eval_qname(expr)
+            case InterpreterBase.LIST_NODE:
+                return self.eval_list(expr)
             case InterpreterBase.FCALL_NODE:
                 return self.eval_func(expr)
             case InterpreterBase.VAR_DEF_NODE:
@@ -96,6 +98,8 @@ class Interpreter(InterpreterBase):
                 return self.eval_if(expr)
             case InterpreterBase.NOT_NODE:
                 return self.eval_not(expr)
+            case InterpreterBase.LAMBDA_NODE:
+                return self.eval_lambda(expr)
             case _:
                 super().error(ErrorType.FAULT_ERROR, "ast is unable to define type of node")
 
@@ -202,7 +206,7 @@ class Interpreter(InterpreterBase):
             case "+":
                 # Get the 2 args
                 if len(arg_values) != 2:
-                    super().error(ErrorType.NAME_ERROR, "improper amount of argument received")
+                    super().error(ErrorType.NAME_ERROR, "improper amount of arguments received")
                 
                 # Function: Both are ints, add the int values together
                 if type(arg_values[0]) is int and type(arg_values[1]) is int:
@@ -220,7 +224,7 @@ class Interpreter(InterpreterBase):
             case "-" | "*" | "/":
                 # Get the 2 args
                 if len(arg_values) != 2:
-                    super().error(ErrorType.NAME_ERROR, "improper amount of argument received")
+                    super().error(ErrorType.NAME_ERROR, "improper amount of arguments received")
 
                 # Get the int value of the two args
                 if type(arg_values[0]) is not int or type(arg_values[1]) is not int:
@@ -230,7 +234,7 @@ class Interpreter(InterpreterBase):
 
             case "==" | "!=":
                 if len(arg_values) != 2:
-                    super().error(ErrorType.NAME_ERROR, "improper amount of argument received")
+                    super().error(ErrorType.NAME_ERROR, "improper amount of arguments received")
 
                 if type(arg_values[0]) is not type(arg_values[1]) or (
                     type(arg_values[0]) is not int and type(arg_values[0]) is not str 
@@ -242,7 +246,7 @@ class Interpreter(InterpreterBase):
 
             case "<" | "<=" | ">" | ">=":
                 if len(arg_values) != 2:
-                    super().error(ErrorType.NAME_ERROR, "improper amount of argument received")
+                    super().error(ErrorType.NAME_ERROR, "improper amount of arguments received")
             
                 if type(arg_values[0]) is not type(arg_values[1]) or (
                     type(arg_values[0]) is not int and type(arg_values[0]) is not str ):
@@ -250,6 +254,57 @@ class Interpreter(InterpreterBase):
                         "comparison is not supported for this type of args")
             
                 return self.MATH_OPERATION[func_name](arg_values[0], arg_values[1])
+
+            case "car":
+                if len(arg_values) != 1:
+                    super().error(ErrorType.NAME_ERROR, "improper amount of arguments received")
+
+                if type(arg_values[0]) is not list:
+                    super().error(ErrorType.TYPE_ERROR, "car function cannot be called on non-list object")
+
+                if len(arg_values[0]) < 1:
+                    super().error(ErrorType.FAULT_ERROR, "car function cannot be called on an empty list")
+
+                return arg_values[0][0]
+
+            case "cdr":
+                if len(arg_values) != 1:
+                    super().error(ErrorType.NAME_ERROR, "improper amount of arguments received")
+                
+                if type(arg_values[0]) is not list:
+                    super().error(ErrorType.TYPE_ERROR, "cdr function cannot be called on non-list object")
+
+                if len(arg_values[0]) < 1:
+                    super().error(ErrorType.FAULT_ERROR, "cdr function cannot be called on an empty list")
+
+                return arg_values[0][1:]
+
+            case "cons":
+                if len(arg_values) != 2:
+                    super().error(ErrorType.NAME_ERROR, "improper amount of arguments received")
+
+                if type(arg_values[1]) is not list:
+                    super().error(ErrorType.TYPE_ERROR, "second argument of cons must be a list")
+
+                return arg_values[1].insert(0, arg_values[0])
+
+            case "append":
+                if len(arg_values) != 2:
+                    super().error(ErrorType.NAME_ERROR, "improper amount of arguments received")
+
+                if type(arg_values[0]) is not list or type(arg_values[1]) is not list:
+                    super().error(ErrorType.TYPE_ERROR, "both arguments must be a list")
+
+                return arg_values[0].extend(arg_values[1])
+
+            case "length":
+                if len(arg_values) != 1:
+                    super().error(ErrorType.NAME_ERROR, "improper amount of arguments received")
+
+                if type(arg_values[0]) is not list:
+                    super().error(ErrorType.TYPE_ERROR, "length function cannot be called on a non-list object")
+
+                return len(arg_values[0])
             
             case _:
                 # Custom function was not defined
@@ -343,3 +398,18 @@ class Interpreter(InterpreterBase):
             super().error(ErrorType.TYPE_ERROR, "statement must evaluate to a boolean")
 
         return not cond_result
+
+    def eval_list(self, list_node):
+        # Get element node list
+        elements = list_node.get("elements")
+        built_list = []
+
+        # Building Python list from element list
+        for element in elements:
+            element_value = self.eval_expr(element)
+            built_list.append(element_value)
+
+        return built_list
+
+    def eval_lambda(self, lambda_node):
+        pass
