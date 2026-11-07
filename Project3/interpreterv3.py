@@ -127,16 +127,9 @@ class Interpreter(InterpreterBase):
 
                 # Concat all args
                 for string in arg_values:
-                    if type(string) is bool:
-                        if string:
-                            value_as_string += "#t"
-                        else:
-                            value_as_string += "#f"
-                    else:
-                        value_as_string += str(string)
+                    value_as_string += self.value_to_string(string)
 
                 # Print end result string
-                # value_as_string += "\n"
                 super().output(value_as_string)
 
                 return True
@@ -330,6 +323,26 @@ class Interpreter(InterpreterBase):
 
                 return final_result
 
+    # Helper function to help translate nested lists into strings
+    def value_to_string(self, value):
+        match value:
+            case bool():
+                if value:
+                    return "#t"
+                else:
+                    return "#f"
+        
+            case list():
+                list_string = "{" + self.value_to_string(value[0])
+
+                for i in range(1, len(value)):
+                    list_string += " " + self.value_to_string(value[i])
+
+                return list_string + "}"
+        
+            case _:
+                return str(value)
+
 
     def eval_qname(self, qname):
         # Get var name
@@ -413,3 +426,5 @@ class Interpreter(InterpreterBase):
 
     def eval_lambda(self, lambda_node):
         pass
+
+    
