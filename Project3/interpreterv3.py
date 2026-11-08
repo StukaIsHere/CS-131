@@ -113,9 +113,16 @@ class Interpreter(InterpreterBase):
         # Check if the call is a computed call
         func_fn_check = func.get("fn")
         if func_fn_check.elem_type != InterpreterBase.QUALIFIED_NAME_NODE:
-            return self.eval_computed_call(func_fn_check, arg_values)
+            return self.eval_func_then_call(func_fn_check, arg_values)
         
         func_name = func_fn_check.get("name")
+
+        # Shadowing: If there is a local variable defined with the same name as a user defined
+        # function, then use the local variable instead.
+        for scope in self.variable_stack:
+            if func_name in scope:
+                return self.eval_func_then_call(func_fn_check, arg_values)
+
         match func_name:
             case "print":
                 value_as_string = ""
@@ -323,7 +330,7 @@ class Interpreter(InterpreterBase):
                 return str(value)
 
     # Helper function to help deal with evaluating computed calls
-    def eval_computed_call(self, func, arg_values):
+    def eval_func_then_call(self, func, arg_values):
             computed_call = self.eval_expr(func)
     
             if type(computed_call) is not tuple:
@@ -334,7 +341,7 @@ class Interpreter(InterpreterBase):
             elif computed_call[0] == "lambda":
                 pass
             else:
-                super().error(ErrorType.FAULT_ERROR, "Something wrong with eval_computed_call function")
+                super().error(ErrorType.FAULT_ERROR, "Something wrong with eval_func_then_call function")
                 
     # Helper function to help deal with calling user functions
     def call_user_func(self, func_name, arg_values):
