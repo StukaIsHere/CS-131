@@ -110,17 +110,12 @@ class Interpreter(InterpreterBase):
         for argument in arguments:
             arg_values.append(self.eval_expr(argument))
 
-        # Check that the call is not a computed call
+        # Check if the call is a computed call
         func_fn_check = func.get("fn")
         if func_fn_check.elem_type != InterpreterBase.QUALIFIED_NAME_NODE:
-            super().error(ErrorType.TYPE_ERROR, "interpreter currently does not support computed call")
+            return self.eval_computed_call(func_fn_check, arg_values)
         
-        # Check that a variable name is not called as a function
         func_name = func_fn_check.get("name")
-        for scope in self.variable_stack:
-            if func_name in scope:
-                super().error(ErrorType.TYPE_ERROR, "variable cannot be called as function")
-
         match func_name:
             case "print":
                 value_as_string = ""
@@ -300,28 +295,8 @@ class Interpreter(InterpreterBase):
                 return len(arg_values[0])
             
             case _:
-                # Custom function was not defined
-                if func_name not in self.functions:
-                    super().error(ErrorType.NAME_ERROR, "function name not defined")
-
-                # Check: makes sure arguments matches one of the functions that has that number
-                # of params
-                if len(arg_values) not in self.functions[func_name]:
-                    super().error(ErrorType.NAME_ERROR, "num of args does not match a function" \
-                    "with that num of params")
-
-                # Create a new scope for function
-                defined_params = self.functions[func_name][len(arg_values)].get("params")
-                param_dict = {}
-                for i in range(len(defined_params)):
-                    param_dict[defined_params[i]] = arg_values[i]
-
-                saved_scope = self.variable_stack
-                self.variable_stack = [param_dict]
-                final_result = self.eval_expr(self.functions[func_name][len(defined_params)].get("body"))
-                self.variable_stack = saved_scope
-
-                return final_result
+                return self.call_user_func(func_name, arg_values)
+                
 
     # Helper function to help translate nested lists into strings
     def value_to_string(self, value):
@@ -347,6 +322,44 @@ class Interpreter(InterpreterBase):
             case _:
                 return str(value)
 
+    # Helper function to help deal with evaluating computed calls
+    def eval_computed_call(self, func, arg_values):
+            computed_call = self.eval_expr(func)
+    
+            if type(computed_call) is not tuple:
+                super().error(ErrorType.TYPE_ERROR, "Call target evaluates to int, string, bool, or list")
+    
+            if computed_call[0] == "func":
+                return self.call_user_func(computed_call[1], arg_values)
+            elif computed_call[0] == "lambda":
+                pass
+            else:
+                super().error(ErrorType.FAULT_ERROR, "Something wrong with eval_computed_call function")
+                
+    # Helper function to help deal with calling user functions
+    def call_user_func(self, func_name, arg_values):
+        # Custom function was not defined
+        if func_name not in self.functions:
+            super().error(ErrorType.NAME_ERROR, "function name not defined")
+        
+        # Check: makes sure arguments matches one of the functions that has that number
+        # of params
+        if len(arg_values) not in self.functions[func_name]:
+            super().error(ErrorType.NAME_ERROR, "num of args does not match a function with " \
+            "that num of params")
+        
+        # Create a new scope for function
+        defined_params = self.functions[func_name][len(arg_values)].get("params")
+        param_dict = {}
+        for i in range(len(defined_params)):
+            param_dict[defined_params[i]] = arg_values[i]
+        
+        saved_scope = self.variable_stack
+        self.variable_stack = [param_dict]
+        final_result = self.eval_expr(self.functions[func_name][len(defined_params)].get("body"))
+        self.variable_stack = saved_scope
+        
+        return final_result
 
     def eval_qname(self, qname):
         # Get var name
@@ -356,6 +369,10 @@ class Interpreter(InterpreterBase):
         for variables in reversed(self.variable_stack):
             if var_name in variables:
                 return variables[var_name]
+
+        # Check if var is storing a first-class function
+        if var_name in self.functions:
+            return ("func", var_name)
 
         # If here now, that means var was not defined    
         super().error(ErrorType.NAME_ERROR, "variable was not defined")
