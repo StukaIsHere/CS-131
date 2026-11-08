@@ -279,7 +279,7 @@ class Interpreter(InterpreterBase):
                 if type(arg_values[1]) is not list:
                     super().error(ErrorType.TYPE_ERROR, "second argument of cons must be a list")
 
-                return arg_values[1].insert(0, arg_values[0])
+                return [arg_values[0]] + arg_values[1]
 
             case "append":
                 if len(arg_values) != 2:
@@ -288,7 +288,7 @@ class Interpreter(InterpreterBase):
                 if type(arg_values[0]) is not list or type(arg_values[1]) is not list:
                     super().error(ErrorType.TYPE_ERROR, "both arguments must be a list")
 
-                return arg_values[0].extend(arg_values[1])
+                return arg_values[0] + arg_values[1]
 
             case "length":
                 if len(arg_values) != 1:
@@ -333,6 +333,10 @@ class Interpreter(InterpreterBase):
                     return "#f"
         
             case list():
+                # Empty string
+                if len(value) == 0:
+                    return "{}"
+
                 list_string = "{" + self.value_to_string(value[0])
 
                 for i in range(1, len(value)):
