@@ -40,7 +40,7 @@ class Interpreter(InterpreterBase):
 
         # Inspect program node
         # Print is for debugging purposes
-        print(ast.get("functions"))
+        # print(ast.get("functions"))
         functions = ast.get("functions")
 
         # Load all functions
