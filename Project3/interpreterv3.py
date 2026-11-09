@@ -53,22 +53,20 @@ class Interpreter(InterpreterBase):
                 self.functions[func_name] = {}
 
             param_list = []
-            args_counter = 0
             for arg in func.get("args"):
                 arg_name = arg.get("name")
 
                 # Check it's not a duplicate
                 if arg_name in param_list:
-                    super().error(ErrorType.NAME_ERROR, "duplicate parameter name")
+                    super().error(ErrorType.NAME_ERROR, "duplicate parameter name in user defined function")
 
                 param_list.append(arg_name)
-                args_counter += 1
 
             # Check that the function overloading is valid
-            if func_name in self.functions and args_counter in self.functions[func_name]:
+            if func_name in self.functions and len(param_list) in self.functions[func_name]:
                 super().error(ErrorType.NAME_ERROR, "user-defined function was already defined")
 
-            self.functions[func_name][args_counter] = {"params": param_list, "body": func.get("body")}
+            self.functions[func_name][len(param_list)] = {"params": param_list, "body": func.get("body")}
 
 
         # Check that there is a main function with 0 args                   
@@ -201,7 +199,8 @@ class Interpreter(InterpreterBase):
             case "+":
                 # Get the 2 args
                 if len(arg_values) != 2:
-                    super().error(ErrorType.NAME_ERROR, "improper amount of arguments received")
+                    super().error(ErrorType.NAME_ERROR, "improper amount of arguments received for"
+                    "add operator")
                 
                 # Function: Both are ints, add the int values together
                 if type(arg_values[0]) is int and type(arg_values[1]) is int:
@@ -219,7 +218,8 @@ class Interpreter(InterpreterBase):
             case "-" | "*" | "/":
                 # Get the 2 args
                 if len(arg_values) != 2:
-                    super().error(ErrorType.NAME_ERROR, "improper amount of arguments received")
+                    super().error(ErrorType.NAME_ERROR, "improper amount of arguments received"
+                    "for subtract, times, or division operator")
 
                 # Get the int value of the two args
                 if type(arg_values[0]) is not int or type(arg_values[1]) is not int:
@@ -229,19 +229,21 @@ class Interpreter(InterpreterBase):
 
             case "==" | "!=":
                 if len(arg_values) != 2:
-                    super().error(ErrorType.NAME_ERROR, "improper amount of arguments received")
+                    super().error(ErrorType.NAME_ERROR, "improper amount of arguments received"
+                    "for equality/non-equality operators")
 
                 if type(arg_values[0]) is not type(arg_values[1]) or (
                     type(arg_values[0]) is not int and type(arg_values[0]) is not str 
                     and type(arg_values[0]) is not bool):
                     super().error(ErrorType.TYPE_ERROR, "arguments are not the same type or " \
-                        "comparison is not supported for this type of args")
+                        "equality/non-equality comparison is not supported for this type of args")
 
                 return self.MATH_OPERATION[func_name](arg_values[0], arg_values[1])
 
             case "<" | "<=" | ">" | ">=":
                 if len(arg_values) != 2:
-                    super().error(ErrorType.NAME_ERROR, "improper amount of arguments received")
+                    super().error(ErrorType.NAME_ERROR, "improper amount of arguments received for"
+                    "comparison operators")
             
                 if type(arg_values[0]) is not type(arg_values[1]) or (
                     type(arg_values[0]) is not int and type(arg_values[0]) is not str ):
@@ -252,7 +254,7 @@ class Interpreter(InterpreterBase):
 
             case "car":
                 if len(arg_values) != 1:
-                    super().error(ErrorType.NAME_ERROR, "improper amount of arguments received")
+                    super().error(ErrorType.NAME_ERROR, "improper amount of arguments received for car function")
 
                 if type(arg_values[0]) is not list:
                     super().error(ErrorType.TYPE_ERROR, "car function cannot be called on non-list object")
@@ -264,7 +266,7 @@ class Interpreter(InterpreterBase):
 
             case "cdr":
                 if len(arg_values) != 1:
-                    super().error(ErrorType.NAME_ERROR, "improper amount of arguments received")
+                    super().error(ErrorType.NAME_ERROR, "improper amount of arguments received for cdr function")
                 
                 if type(arg_values[0]) is not list:
                     super().error(ErrorType.TYPE_ERROR, "cdr function cannot be called on non-list object")
@@ -276,7 +278,7 @@ class Interpreter(InterpreterBase):
 
             case "cons":
                 if len(arg_values) != 2:
-                    super().error(ErrorType.NAME_ERROR, "improper amount of arguments received")
+                    super().error(ErrorType.NAME_ERROR, "improper amount of arguments received for cons function")
 
                 if type(arg_values[1]) is not list:
                     super().error(ErrorType.TYPE_ERROR, "second argument of cons must be a list")
@@ -285,16 +287,16 @@ class Interpreter(InterpreterBase):
 
             case "append":
                 if len(arg_values) != 2:
-                    super().error(ErrorType.NAME_ERROR, "improper amount of arguments received")
+                    super().error(ErrorType.NAME_ERROR, "improper amount of arguments received for append function")
 
                 if type(arg_values[0]) is not list or type(arg_values[1]) is not list:
-                    super().error(ErrorType.TYPE_ERROR, "both arguments must be a list")
+                    super().error(ErrorType.TYPE_ERROR, "both arguments for append must be a list")
 
                 return arg_values[0] + arg_values[1]
 
             case "length":
                 if len(arg_values) != 1:
-                    super().error(ErrorType.NAME_ERROR, "improper amount of arguments received")
+                    super().error(ErrorType.NAME_ERROR, "improper amount of arguments received for length function")
 
                 if type(arg_values[0]) is not list:
                     super().error(ErrorType.TYPE_ERROR, "length function cannot be called on a non-list object")
@@ -329,7 +331,7 @@ class Interpreter(InterpreterBase):
             case _:
                 return str(value)
 
-    # Helper function to help deal with evaluating computed calls
+    # Helper function to help deal with evaluating computed calls, first-class functions, and lambdas
     def eval_func_then_call(self, func, arg_values):
             computed_call = self.eval_expr(func)
     
@@ -338,8 +340,27 @@ class Interpreter(InterpreterBase):
     
             if computed_call[0] == "func":
                 return self.call_user_func(computed_call[1], arg_values)
+            
             elif computed_call[0] == "lambda":
-                pass
+                _, params, captured_vars, body = computed_call
+
+                # Check if the num of args matches the num of params
+                if len(arg_values) != len(params):
+                    super().error(ErrorType.NAME_ERROR, "Num of args does not match num of params for lambda function")
+
+                # Create param dict that matches param with arg value
+                param_dict = {}
+                for i in range(len(params)):
+                    param_dict[params[i]] = arg_values[i]
+
+                # Move the scope
+                saved_scope = self.variable_stack
+                self.variable_stack = [captured_vars, param_dict]
+                final_result = self.eval_expr(body)
+                self.variable_stack = saved_scope
+
+                return final_result
+
             else:
                 super().error(ErrorType.FAULT_ERROR, "Something wrong with eval_func_then_call function")
                 
@@ -360,7 +381,9 @@ class Interpreter(InterpreterBase):
         param_dict = {}
         for i in range(len(defined_params)):
             param_dict[defined_params[i]] = arg_values[i]
-        
+
+        # Move current scope out and replace with new scope, however keep curernt scope lifetime
+        # active
         saved_scope = self.variable_stack
         self.variable_stack = [param_dict]
         final_result = self.eval_expr(self.functions[func_name][len(defined_params)].get("body"))
@@ -394,8 +417,6 @@ class Interpreter(InterpreterBase):
         
         # Define variable and its value
         self.variable_stack[-1][var_name] = self.eval_expr(vardef.get("val"))
-        
-        return
     
     def eval_seq(self, seq):
         # Create a new scope for variables
@@ -436,7 +457,7 @@ class Interpreter(InterpreterBase):
 
         # Check: if statement must evaluate to true or false
         if type(cond_result) is not bool:
-            super().error(ErrorType.TYPE_ERROR, "statement must evaluate to a boolean")
+            super().error(ErrorType.TYPE_ERROR, "statement within not operator must evaluate to a boolean")
 
         return not cond_result
 
@@ -453,6 +474,21 @@ class Interpreter(InterpreterBase):
         return built_list
 
     def eval_lambda(self, lambda_node):
-        pass
+        # Collect all lambda parameters
+        param_list = []
+        for arg in lambda_node.get("formals"):
+            arg_name = arg.get("name")
+        
+            # Check it's not a duplicate
+            if arg_name in param_list:
+                super().error(ErrorType.NAME_ERROR, "duplicate parameter name in lambda expression")
+        
+            param_list.append(arg_name)
 
-    
+        # Create a single merged dict of variables in scope (closure)
+        captured_vars = {}
+        for scope in self.variable_stack:
+            for var in scope:
+                captured_vars[var] = scope[var]
+
+        return ("lambda", param_list, captured_vars, lambda_node.get("body"))
