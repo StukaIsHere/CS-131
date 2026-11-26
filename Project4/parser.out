@@ -1,0 +1,2873 @@
+Created by PLY version 3.11 (http://www.dabeaz.com/ply)
+
+Grammar
+
+Rule 0     S' -> program
+Rule 1     program -> funcdefs
+Rule 2     funcdefs -> funcdefs funcdef
+Rule 3     funcdefs -> funcdef
+Rule 4     funcdef -> LBRACKET FUNC NAME LBRACKET params RBRACKET expr RBRACKET
+Rule 5     funcdef -> LBRACKET FUNC NAME LBRACKET RBRACKET expr RBRACKET
+Rule 6     params -> params NAME
+Rule 7     params -> NAME
+Rule 8     expr -> LBRACKET IF expr expr expr RBRACKET
+Rule 9     expr -> LBRACKET BANG expr RBRACKET
+Rule 10    expr -> LBRACKET TRY expr catch_clauses RBRACKET
+Rule 11    catch_clauses -> catch_clauses catch_clause
+Rule 12    catch_clauses -> catch_clause
+Rule 13    catch_clause -> LBRACKET CATCH STRING expr RBRACKET
+Rule 14    expr -> LBRACKET THROW expr RBRACKET
+Rule 15    expr -> HASH_T
+Rule 16    expr -> HASH_F
+Rule 17    expr -> LBRACKET EQ expr expr RBRACKET
+Rule 18    expr -> LBRACKET NE expr expr RBRACKET
+Rule 19    expr -> LBRACKET LT expr expr RBRACKET
+Rule 20    expr -> LBRACKET LE expr expr RBRACKET
+Rule 21    expr -> LBRACKET GT expr expr RBRACKET
+Rule 22    expr -> LBRACKET GE expr expr RBRACKET
+Rule 23    expr -> LBRACKET PLUS expr expr RBRACKET
+Rule 24    expr -> LBRACKET MINUS expr expr RBRACKET
+Rule 25    expr -> LBRACKET MULTIPLY expr expr RBRACKET
+Rule 26    expr -> LBRACKET DIVIDE expr expr RBRACKET
+Rule 27    expr -> LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+Rule 28    expr -> LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+Rule 29    expr -> LBRACKET COMP expr comp_clauses RBRACKET
+Rule 30    comp_clauses -> comp_clauses comp_clause
+Rule 31    comp_clauses -> comp_clause
+Rule 32    comp_clause -> LBRACKET FOR NAME IN expr RBRACKET
+Rule 33    comp_clause -> LBRACKET WHEN expr RBRACKET
+Rule 34    vardefs -> vardefs vardef
+Rule 35    vardefs -> vardef
+Rule 36    vardef -> LBRACKET NAME expr RBRACKET
+Rule 37    empty -> <empty>
+Rule 38    expr -> LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+Rule 39    lambda_params -> empty
+Rule 40    lambda_params -> params
+Rule 41    expr -> LBRACE RBRACE
+Rule 42    list_exprs -> list_exprs expr
+Rule 43    list_exprs -> expr
+Rule 44    expr -> LBRACE list_exprs RBRACE
+Rule 45    expr -> LBRACKET expr call_args RBRACKET
+Rule 46    call_args -> empty
+Rule 47    call_args -> exprs
+Rule 48    exprs -> exprs expr
+Rule 49    exprs -> expr
+Rule 50    expr -> NUMBER
+Rule 51    expr -> STRING
+Rule 52    expr -> NAME
+
+Terminals, with rules where they appear
+
+BANG                 : 9
+CATCH                : 13
+COMP                 : 29
+DIVIDE               : 26
+EQ                   : 17
+FOR                  : 32
+FUNC                 : 4 5
+GE                   : 22
+GT                   : 21
+HASH_F               : 16
+HASH_T               : 15
+IF                   : 8
+IN                   : 32
+LAMBDA               : 38
+LBRACE               : 41 44
+LBRACKET             : 4 4 5 5 8 9 10 13 14 17 18 19 20 21 22 23 24 25 26 27 27 28 28 29 32 33 36 38 38 45
+LE                   : 20
+LT                   : 19
+MINUS                : 24
+MULTIPLY             : 25
+NAME                 : 4 5 6 7 32 36 52
+NE                   : 18
+NUMBER               : 50
+PLUS                 : 23
+RBRACE               : 41 44
+RBRACKET             : 4 4 5 5 8 9 10 13 14 17 18 19 20 21 22 23 24 25 26 27 27 28 28 29 32 33 36 38 38 45
+SEQ                  : 27 28
+STRING               : 13 51
+THROW                : 14
+TRY                  : 10
+WHEN                 : 33
+error                : 
+
+Nonterminals, with rules where they appear
+
+call_args            : 45
+catch_clause         : 11 12
+catch_clauses        : 10 11
+comp_clause          : 30 31
+comp_clauses         : 29 30
+empty                : 39 46
+expr                 : 4 5 8 8 8 9 10 13 14 17 17 18 18 19 19 20 20 21 21 22 22 23 23 24 24 25 25 26 26 29 32 33 36 38 42 43 45 48 49
+exprs                : 27 28 47 48
+funcdef              : 2 3
+funcdefs             : 1 2
+lambda_params        : 38
+list_exprs           : 42 44
+params               : 4 6 40
+program              : 0
+vardef               : 34 35
+vardefs              : 27 34
+
+Parsing method: LALR
+
+state 0
+
+    (0) S' -> . program
+    (1) program -> . funcdefs
+    (2) funcdefs -> . funcdefs funcdef
+    (3) funcdefs -> . funcdef
+    (4) funcdef -> . LBRACKET FUNC NAME LBRACKET params RBRACKET expr RBRACKET
+    (5) funcdef -> . LBRACKET FUNC NAME LBRACKET RBRACKET expr RBRACKET
+
+    LBRACKET        shift and go to state 4
+
+    program                        shift and go to state 1
+    funcdefs                       shift and go to state 2
+    funcdef                        shift and go to state 3
+
+state 1
+
+    (0) S' -> program .
+
+
+
+state 2
+
+    (1) program -> funcdefs .
+    (2) funcdefs -> funcdefs . funcdef
+    (4) funcdef -> . LBRACKET FUNC NAME LBRACKET params RBRACKET expr RBRACKET
+    (5) funcdef -> . LBRACKET FUNC NAME LBRACKET RBRACKET expr RBRACKET
+
+    $end            reduce using rule 1 (program -> funcdefs .)
+    LBRACKET        shift and go to state 4
+
+    funcdef                        shift and go to state 5
+
+state 3
+
+    (3) funcdefs -> funcdef .
+
+    LBRACKET        reduce using rule 3 (funcdefs -> funcdef .)
+    $end            reduce using rule 3 (funcdefs -> funcdef .)
+
+
+state 4
+
+    (4) funcdef -> LBRACKET . FUNC NAME LBRACKET params RBRACKET expr RBRACKET
+    (5) funcdef -> LBRACKET . FUNC NAME LBRACKET RBRACKET expr RBRACKET
+
+    FUNC            shift and go to state 6
+
+
+state 5
+
+    (2) funcdefs -> funcdefs funcdef .
+
+    LBRACKET        reduce using rule 2 (funcdefs -> funcdefs funcdef .)
+    $end            reduce using rule 2 (funcdefs -> funcdefs funcdef .)
+
+
+state 6
+
+    (4) funcdef -> LBRACKET FUNC . NAME LBRACKET params RBRACKET expr RBRACKET
+    (5) funcdef -> LBRACKET FUNC . NAME LBRACKET RBRACKET expr RBRACKET
+
+    NAME            shift and go to state 7
+
+
+state 7
+
+    (4) funcdef -> LBRACKET FUNC NAME . LBRACKET params RBRACKET expr RBRACKET
+    (5) funcdef -> LBRACKET FUNC NAME . LBRACKET RBRACKET expr RBRACKET
+
+    LBRACKET        shift and go to state 8
+
+
+state 8
+
+    (4) funcdef -> LBRACKET FUNC NAME LBRACKET . params RBRACKET expr RBRACKET
+    (5) funcdef -> LBRACKET FUNC NAME LBRACKET . RBRACKET expr RBRACKET
+    (6) params -> . params NAME
+    (7) params -> . NAME
+
+    RBRACKET        shift and go to state 11
+    NAME            shift and go to state 9
+
+    params                         shift and go to state 10
+
+state 9
+
+    (7) params -> NAME .
+
+    RBRACKET        reduce using rule 7 (params -> NAME .)
+    NAME            reduce using rule 7 (params -> NAME .)
+
+
+state 10
+
+    (4) funcdef -> LBRACKET FUNC NAME LBRACKET params . RBRACKET expr RBRACKET
+    (6) params -> params . NAME
+
+    RBRACKET        shift and go to state 13
+    NAME            shift and go to state 12
+
+
+state 11
+
+    (5) funcdef -> LBRACKET FUNC NAME LBRACKET RBRACKET . expr RBRACKET
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    expr                           shift and go to state 16
+
+state 12
+
+    (6) params -> params NAME .
+
+    RBRACKET        reduce using rule 6 (params -> params NAME .)
+    NAME            reduce using rule 6 (params -> params NAME .)
+
+
+state 13
+
+    (4) funcdef -> LBRACKET FUNC NAME LBRACKET params RBRACKET . expr RBRACKET
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    expr                           shift and go to state 22
+
+state 14
+
+    (8) expr -> LBRACKET . IF expr expr expr RBRACKET
+    (9) expr -> LBRACKET . BANG expr RBRACKET
+    (10) expr -> LBRACKET . TRY expr catch_clauses RBRACKET
+    (14) expr -> LBRACKET . THROW expr RBRACKET
+    (17) expr -> LBRACKET . EQ expr expr RBRACKET
+    (18) expr -> LBRACKET . NE expr expr RBRACKET
+    (19) expr -> LBRACKET . LT expr expr RBRACKET
+    (20) expr -> LBRACKET . LE expr expr RBRACKET
+    (21) expr -> LBRACKET . GT expr expr RBRACKET
+    (22) expr -> LBRACKET . GE expr expr RBRACKET
+    (23) expr -> LBRACKET . PLUS expr expr RBRACKET
+    (24) expr -> LBRACKET . MINUS expr expr RBRACKET
+    (25) expr -> LBRACKET . MULTIPLY expr expr RBRACKET
+    (26) expr -> LBRACKET . DIVIDE expr expr RBRACKET
+    (27) expr -> LBRACKET . SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> LBRACKET . SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> LBRACKET . COMP expr comp_clauses RBRACKET
+    (38) expr -> LBRACKET . LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (45) expr -> LBRACKET . expr call_args RBRACKET
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    IF              shift and go to state 23
+    BANG            shift and go to state 25
+    TRY             shift and go to state 26
+    THROW           shift and go to state 27
+    EQ              shift and go to state 28
+    NE              shift and go to state 29
+    LT              shift and go to state 30
+    LE              shift and go to state 31
+    GT              shift and go to state 32
+    GE              shift and go to state 33
+    PLUS            shift and go to state 34
+    MINUS           shift and go to state 35
+    MULTIPLY        shift and go to state 36
+    DIVIDE          shift and go to state 37
+    SEQ             shift and go to state 38
+    COMP            shift and go to state 39
+    LAMBDA          shift and go to state 40
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    expr                           shift and go to state 24
+
+state 15
+
+    (52) expr -> NAME .
+
+    RBRACKET        reduce using rule 52 (expr -> NAME .)
+    LBRACKET        reduce using rule 52 (expr -> NAME .)
+    HASH_T          reduce using rule 52 (expr -> NAME .)
+    HASH_F          reduce using rule 52 (expr -> NAME .)
+    LBRACE          reduce using rule 52 (expr -> NAME .)
+    NUMBER          reduce using rule 52 (expr -> NAME .)
+    STRING          reduce using rule 52 (expr -> NAME .)
+    NAME            reduce using rule 52 (expr -> NAME .)
+    RBRACE          reduce using rule 52 (expr -> NAME .)
+
+
+state 16
+
+    (5) funcdef -> LBRACKET FUNC NAME LBRACKET RBRACKET expr . RBRACKET
+
+    RBRACKET        shift and go to state 41
+
+
+state 17
+
+    (15) expr -> HASH_T .
+
+    RBRACKET        reduce using rule 15 (expr -> HASH_T .)
+    LBRACKET        reduce using rule 15 (expr -> HASH_T .)
+    HASH_T          reduce using rule 15 (expr -> HASH_T .)
+    HASH_F          reduce using rule 15 (expr -> HASH_T .)
+    LBRACE          reduce using rule 15 (expr -> HASH_T .)
+    NUMBER          reduce using rule 15 (expr -> HASH_T .)
+    STRING          reduce using rule 15 (expr -> HASH_T .)
+    NAME            reduce using rule 15 (expr -> HASH_T .)
+    RBRACE          reduce using rule 15 (expr -> HASH_T .)
+
+
+state 18
+
+    (16) expr -> HASH_F .
+
+    RBRACKET        reduce using rule 16 (expr -> HASH_F .)
+    LBRACKET        reduce using rule 16 (expr -> HASH_F .)
+    HASH_T          reduce using rule 16 (expr -> HASH_F .)
+    HASH_F          reduce using rule 16 (expr -> HASH_F .)
+    LBRACE          reduce using rule 16 (expr -> HASH_F .)
+    NUMBER          reduce using rule 16 (expr -> HASH_F .)
+    STRING          reduce using rule 16 (expr -> HASH_F .)
+    NAME            reduce using rule 16 (expr -> HASH_F .)
+    RBRACE          reduce using rule 16 (expr -> HASH_F .)
+
+
+state 19
+
+    (41) expr -> LBRACE . RBRACE
+    (44) expr -> LBRACE . list_exprs RBRACE
+    (42) list_exprs -> . list_exprs expr
+    (43) list_exprs -> . expr
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    RBRACE          shift and go to state 42
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    list_exprs                     shift and go to state 43
+    expr                           shift and go to state 44
+
+state 20
+
+    (50) expr -> NUMBER .
+
+    RBRACKET        reduce using rule 50 (expr -> NUMBER .)
+    LBRACKET        reduce using rule 50 (expr -> NUMBER .)
+    HASH_T          reduce using rule 50 (expr -> NUMBER .)
+    HASH_F          reduce using rule 50 (expr -> NUMBER .)
+    LBRACE          reduce using rule 50 (expr -> NUMBER .)
+    NUMBER          reduce using rule 50 (expr -> NUMBER .)
+    STRING          reduce using rule 50 (expr -> NUMBER .)
+    NAME            reduce using rule 50 (expr -> NUMBER .)
+    RBRACE          reduce using rule 50 (expr -> NUMBER .)
+
+
+state 21
+
+    (51) expr -> STRING .
+
+    RBRACKET        reduce using rule 51 (expr -> STRING .)
+    LBRACKET        reduce using rule 51 (expr -> STRING .)
+    HASH_T          reduce using rule 51 (expr -> STRING .)
+    HASH_F          reduce using rule 51 (expr -> STRING .)
+    LBRACE          reduce using rule 51 (expr -> STRING .)
+    NUMBER          reduce using rule 51 (expr -> STRING .)
+    STRING          reduce using rule 51 (expr -> STRING .)
+    NAME            reduce using rule 51 (expr -> STRING .)
+    RBRACE          reduce using rule 51 (expr -> STRING .)
+
+
+state 22
+
+    (4) funcdef -> LBRACKET FUNC NAME LBRACKET params RBRACKET expr . RBRACKET
+
+    RBRACKET        shift and go to state 45
+
+
+state 23
+
+    (8) expr -> LBRACKET IF . expr expr expr RBRACKET
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    expr                           shift and go to state 46
+
+state 24
+
+    (45) expr -> LBRACKET expr . call_args RBRACKET
+    (46) call_args -> . empty
+    (47) call_args -> . exprs
+    (37) empty -> .
+    (48) exprs -> . exprs expr
+    (49) exprs -> . expr
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    RBRACKET        reduce using rule 37 (empty -> .)
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    expr                           shift and go to state 47
+    call_args                      shift and go to state 48
+    empty                          shift and go to state 49
+    exprs                          shift and go to state 50
+
+state 25
+
+    (9) expr -> LBRACKET BANG . expr RBRACKET
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    expr                           shift and go to state 51
+
+state 26
+
+    (10) expr -> LBRACKET TRY . expr catch_clauses RBRACKET
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    expr                           shift and go to state 52
+
+state 27
+
+    (14) expr -> LBRACKET THROW . expr RBRACKET
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    expr                           shift and go to state 53
+
+state 28
+
+    (17) expr -> LBRACKET EQ . expr expr RBRACKET
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    expr                           shift and go to state 54
+
+state 29
+
+    (18) expr -> LBRACKET NE . expr expr RBRACKET
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    expr                           shift and go to state 55
+
+state 30
+
+    (19) expr -> LBRACKET LT . expr expr RBRACKET
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    expr                           shift and go to state 56
+
+state 31
+
+    (20) expr -> LBRACKET LE . expr expr RBRACKET
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    expr                           shift and go to state 57
+
+state 32
+
+    (21) expr -> LBRACKET GT . expr expr RBRACKET
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    expr                           shift and go to state 58
+
+state 33
+
+    (22) expr -> LBRACKET GE . expr expr RBRACKET
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    expr                           shift and go to state 59
+
+state 34
+
+    (23) expr -> LBRACKET PLUS . expr expr RBRACKET
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    expr                           shift and go to state 60
+
+state 35
+
+    (24) expr -> LBRACKET MINUS . expr expr RBRACKET
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    expr                           shift and go to state 61
+
+state 36
+
+    (25) expr -> LBRACKET MULTIPLY . expr expr RBRACKET
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    expr                           shift and go to state 62
+
+state 37
+
+    (26) expr -> LBRACKET DIVIDE . expr expr RBRACKET
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    expr                           shift and go to state 63
+
+state 38
+
+    (27) expr -> LBRACKET SEQ . LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> LBRACKET SEQ . LBRACKET RBRACKET exprs RBRACKET
+
+    LBRACKET        shift and go to state 64
+
+
+state 39
+
+    (29) expr -> LBRACKET COMP . expr comp_clauses RBRACKET
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    expr                           shift and go to state 65
+
+state 40
+
+    (38) expr -> LBRACKET LAMBDA . LBRACKET lambda_params RBRACKET expr RBRACKET
+
+    LBRACKET        shift and go to state 66
+
+
+state 41
+
+    (5) funcdef -> LBRACKET FUNC NAME LBRACKET RBRACKET expr RBRACKET .
+
+    LBRACKET        reduce using rule 5 (funcdef -> LBRACKET FUNC NAME LBRACKET RBRACKET expr RBRACKET .)
+    $end            reduce using rule 5 (funcdef -> LBRACKET FUNC NAME LBRACKET RBRACKET expr RBRACKET .)
+
+
+state 42
+
+    (41) expr -> LBRACE RBRACE .
+
+    RBRACKET        reduce using rule 41 (expr -> LBRACE RBRACE .)
+    LBRACKET        reduce using rule 41 (expr -> LBRACE RBRACE .)
+    HASH_T          reduce using rule 41 (expr -> LBRACE RBRACE .)
+    HASH_F          reduce using rule 41 (expr -> LBRACE RBRACE .)
+    LBRACE          reduce using rule 41 (expr -> LBRACE RBRACE .)
+    NUMBER          reduce using rule 41 (expr -> LBRACE RBRACE .)
+    STRING          reduce using rule 41 (expr -> LBRACE RBRACE .)
+    NAME            reduce using rule 41 (expr -> LBRACE RBRACE .)
+    RBRACE          reduce using rule 41 (expr -> LBRACE RBRACE .)
+
+
+state 43
+
+    (44) expr -> LBRACE list_exprs . RBRACE
+    (42) list_exprs -> list_exprs . expr
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    RBRACE          shift and go to state 67
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    expr                           shift and go to state 68
+
+state 44
+
+    (43) list_exprs -> expr .
+
+    RBRACE          reduce using rule 43 (list_exprs -> expr .)
+    LBRACKET        reduce using rule 43 (list_exprs -> expr .)
+    HASH_T          reduce using rule 43 (list_exprs -> expr .)
+    HASH_F          reduce using rule 43 (list_exprs -> expr .)
+    LBRACE          reduce using rule 43 (list_exprs -> expr .)
+    NUMBER          reduce using rule 43 (list_exprs -> expr .)
+    STRING          reduce using rule 43 (list_exprs -> expr .)
+    NAME            reduce using rule 43 (list_exprs -> expr .)
+
+
+state 45
+
+    (4) funcdef -> LBRACKET FUNC NAME LBRACKET params RBRACKET expr RBRACKET .
+
+    LBRACKET        reduce using rule 4 (funcdef -> LBRACKET FUNC NAME LBRACKET params RBRACKET expr RBRACKET .)
+    $end            reduce using rule 4 (funcdef -> LBRACKET FUNC NAME LBRACKET params RBRACKET expr RBRACKET .)
+
+
+state 46
+
+    (8) expr -> LBRACKET IF expr . expr expr RBRACKET
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    expr                           shift and go to state 69
+
+state 47
+
+    (49) exprs -> expr .
+
+    LBRACKET        reduce using rule 49 (exprs -> expr .)
+    HASH_T          reduce using rule 49 (exprs -> expr .)
+    HASH_F          reduce using rule 49 (exprs -> expr .)
+    LBRACE          reduce using rule 49 (exprs -> expr .)
+    NUMBER          reduce using rule 49 (exprs -> expr .)
+    STRING          reduce using rule 49 (exprs -> expr .)
+    NAME            reduce using rule 49 (exprs -> expr .)
+    RBRACKET        reduce using rule 49 (exprs -> expr .)
+
+
+state 48
+
+    (45) expr -> LBRACKET expr call_args . RBRACKET
+
+    RBRACKET        shift and go to state 70
+
+
+state 49
+
+    (46) call_args -> empty .
+
+    RBRACKET        reduce using rule 46 (call_args -> empty .)
+
+
+state 50
+
+    (47) call_args -> exprs .
+    (48) exprs -> exprs . expr
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    RBRACKET        reduce using rule 47 (call_args -> exprs .)
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    expr                           shift and go to state 71
+
+state 51
+
+    (9) expr -> LBRACKET BANG expr . RBRACKET
+
+    RBRACKET        shift and go to state 72
+
+
+state 52
+
+    (10) expr -> LBRACKET TRY expr . catch_clauses RBRACKET
+    (11) catch_clauses -> . catch_clauses catch_clause
+    (12) catch_clauses -> . catch_clause
+    (13) catch_clause -> . LBRACKET CATCH STRING expr RBRACKET
+
+    LBRACKET        shift and go to state 73
+
+    catch_clauses                  shift and go to state 74
+    catch_clause                   shift and go to state 75
+
+state 53
+
+    (14) expr -> LBRACKET THROW expr . RBRACKET
+
+    RBRACKET        shift and go to state 76
+
+
+state 54
+
+    (17) expr -> LBRACKET EQ expr . expr RBRACKET
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    expr                           shift and go to state 77
+
+state 55
+
+    (18) expr -> LBRACKET NE expr . expr RBRACKET
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    expr                           shift and go to state 78
+
+state 56
+
+    (19) expr -> LBRACKET LT expr . expr RBRACKET
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    expr                           shift and go to state 79
+
+state 57
+
+    (20) expr -> LBRACKET LE expr . expr RBRACKET
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    expr                           shift and go to state 80
+
+state 58
+
+    (21) expr -> LBRACKET GT expr . expr RBRACKET
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    expr                           shift and go to state 81
+
+state 59
+
+    (22) expr -> LBRACKET GE expr . expr RBRACKET
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    expr                           shift and go to state 82
+
+state 60
+
+    (23) expr -> LBRACKET PLUS expr . expr RBRACKET
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    expr                           shift and go to state 83
+
+state 61
+
+    (24) expr -> LBRACKET MINUS expr . expr RBRACKET
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    expr                           shift and go to state 84
+
+state 62
+
+    (25) expr -> LBRACKET MULTIPLY expr . expr RBRACKET
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    expr                           shift and go to state 85
+
+state 63
+
+    (26) expr -> LBRACKET DIVIDE expr . expr RBRACKET
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    expr                           shift and go to state 86
+
+state 64
+
+    (27) expr -> LBRACKET SEQ LBRACKET . vardefs RBRACKET exprs RBRACKET
+    (28) expr -> LBRACKET SEQ LBRACKET . RBRACKET exprs RBRACKET
+    (34) vardefs -> . vardefs vardef
+    (35) vardefs -> . vardef
+    (36) vardef -> . LBRACKET NAME expr RBRACKET
+
+    RBRACKET        shift and go to state 89
+    LBRACKET        shift and go to state 87
+
+    vardefs                        shift and go to state 88
+    vardef                         shift and go to state 90
+
+state 65
+
+    (29) expr -> LBRACKET COMP expr . comp_clauses RBRACKET
+    (30) comp_clauses -> . comp_clauses comp_clause
+    (31) comp_clauses -> . comp_clause
+    (32) comp_clause -> . LBRACKET FOR NAME IN expr RBRACKET
+    (33) comp_clause -> . LBRACKET WHEN expr RBRACKET
+
+    LBRACKET        shift and go to state 91
+
+    comp_clauses                   shift and go to state 92
+    comp_clause                    shift and go to state 93
+
+state 66
+
+    (38) expr -> LBRACKET LAMBDA LBRACKET . lambda_params RBRACKET expr RBRACKET
+    (39) lambda_params -> . empty
+    (40) lambda_params -> . params
+    (37) empty -> .
+    (6) params -> . params NAME
+    (7) params -> . NAME
+
+    RBRACKET        reduce using rule 37 (empty -> .)
+    NAME            shift and go to state 9
+
+    lambda_params                  shift and go to state 94
+    empty                          shift and go to state 95
+    params                         shift and go to state 96
+
+state 67
+
+    (44) expr -> LBRACE list_exprs RBRACE .
+
+    RBRACKET        reduce using rule 44 (expr -> LBRACE list_exprs RBRACE .)
+    LBRACKET        reduce using rule 44 (expr -> LBRACE list_exprs RBRACE .)
+    HASH_T          reduce using rule 44 (expr -> LBRACE list_exprs RBRACE .)
+    HASH_F          reduce using rule 44 (expr -> LBRACE list_exprs RBRACE .)
+    LBRACE          reduce using rule 44 (expr -> LBRACE list_exprs RBRACE .)
+    NUMBER          reduce using rule 44 (expr -> LBRACE list_exprs RBRACE .)
+    STRING          reduce using rule 44 (expr -> LBRACE list_exprs RBRACE .)
+    NAME            reduce using rule 44 (expr -> LBRACE list_exprs RBRACE .)
+    RBRACE          reduce using rule 44 (expr -> LBRACE list_exprs RBRACE .)
+
+
+state 68
+
+    (42) list_exprs -> list_exprs expr .
+
+    RBRACE          reduce using rule 42 (list_exprs -> list_exprs expr .)
+    LBRACKET        reduce using rule 42 (list_exprs -> list_exprs expr .)
+    HASH_T          reduce using rule 42 (list_exprs -> list_exprs expr .)
+    HASH_F          reduce using rule 42 (list_exprs -> list_exprs expr .)
+    LBRACE          reduce using rule 42 (list_exprs -> list_exprs expr .)
+    NUMBER          reduce using rule 42 (list_exprs -> list_exprs expr .)
+    STRING          reduce using rule 42 (list_exprs -> list_exprs expr .)
+    NAME            reduce using rule 42 (list_exprs -> list_exprs expr .)
+
+
+state 69
+
+    (8) expr -> LBRACKET IF expr expr . expr RBRACKET
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    expr                           shift and go to state 97
+
+state 70
+
+    (45) expr -> LBRACKET expr call_args RBRACKET .
+
+    RBRACKET        reduce using rule 45 (expr -> LBRACKET expr call_args RBRACKET .)
+    LBRACKET        reduce using rule 45 (expr -> LBRACKET expr call_args RBRACKET .)
+    HASH_T          reduce using rule 45 (expr -> LBRACKET expr call_args RBRACKET .)
+    HASH_F          reduce using rule 45 (expr -> LBRACKET expr call_args RBRACKET .)
+    LBRACE          reduce using rule 45 (expr -> LBRACKET expr call_args RBRACKET .)
+    NUMBER          reduce using rule 45 (expr -> LBRACKET expr call_args RBRACKET .)
+    STRING          reduce using rule 45 (expr -> LBRACKET expr call_args RBRACKET .)
+    NAME            reduce using rule 45 (expr -> LBRACKET expr call_args RBRACKET .)
+    RBRACE          reduce using rule 45 (expr -> LBRACKET expr call_args RBRACKET .)
+
+
+state 71
+
+    (48) exprs -> exprs expr .
+
+    LBRACKET        reduce using rule 48 (exprs -> exprs expr .)
+    HASH_T          reduce using rule 48 (exprs -> exprs expr .)
+    HASH_F          reduce using rule 48 (exprs -> exprs expr .)
+    LBRACE          reduce using rule 48 (exprs -> exprs expr .)
+    NUMBER          reduce using rule 48 (exprs -> exprs expr .)
+    STRING          reduce using rule 48 (exprs -> exprs expr .)
+    NAME            reduce using rule 48 (exprs -> exprs expr .)
+    RBRACKET        reduce using rule 48 (exprs -> exprs expr .)
+
+
+state 72
+
+    (9) expr -> LBRACKET BANG expr RBRACKET .
+
+    RBRACKET        reduce using rule 9 (expr -> LBRACKET BANG expr RBRACKET .)
+    LBRACKET        reduce using rule 9 (expr -> LBRACKET BANG expr RBRACKET .)
+    HASH_T          reduce using rule 9 (expr -> LBRACKET BANG expr RBRACKET .)
+    HASH_F          reduce using rule 9 (expr -> LBRACKET BANG expr RBRACKET .)
+    LBRACE          reduce using rule 9 (expr -> LBRACKET BANG expr RBRACKET .)
+    NUMBER          reduce using rule 9 (expr -> LBRACKET BANG expr RBRACKET .)
+    STRING          reduce using rule 9 (expr -> LBRACKET BANG expr RBRACKET .)
+    NAME            reduce using rule 9 (expr -> LBRACKET BANG expr RBRACKET .)
+    RBRACE          reduce using rule 9 (expr -> LBRACKET BANG expr RBRACKET .)
+
+
+state 73
+
+    (13) catch_clause -> LBRACKET . CATCH STRING expr RBRACKET
+
+    CATCH           shift and go to state 98
+
+
+state 74
+
+    (10) expr -> LBRACKET TRY expr catch_clauses . RBRACKET
+    (11) catch_clauses -> catch_clauses . catch_clause
+    (13) catch_clause -> . LBRACKET CATCH STRING expr RBRACKET
+
+    RBRACKET        shift and go to state 99
+    LBRACKET        shift and go to state 73
+
+    catch_clause                   shift and go to state 100
+
+state 75
+
+    (12) catch_clauses -> catch_clause .
+
+    RBRACKET        reduce using rule 12 (catch_clauses -> catch_clause .)
+    LBRACKET        reduce using rule 12 (catch_clauses -> catch_clause .)
+
+
+state 76
+
+    (14) expr -> LBRACKET THROW expr RBRACKET .
+
+    RBRACKET        reduce using rule 14 (expr -> LBRACKET THROW expr RBRACKET .)
+    LBRACKET        reduce using rule 14 (expr -> LBRACKET THROW expr RBRACKET .)
+    HASH_T          reduce using rule 14 (expr -> LBRACKET THROW expr RBRACKET .)
+    HASH_F          reduce using rule 14 (expr -> LBRACKET THROW expr RBRACKET .)
+    LBRACE          reduce using rule 14 (expr -> LBRACKET THROW expr RBRACKET .)
+    NUMBER          reduce using rule 14 (expr -> LBRACKET THROW expr RBRACKET .)
+    STRING          reduce using rule 14 (expr -> LBRACKET THROW expr RBRACKET .)
+    NAME            reduce using rule 14 (expr -> LBRACKET THROW expr RBRACKET .)
+    RBRACE          reduce using rule 14 (expr -> LBRACKET THROW expr RBRACKET .)
+
+
+state 77
+
+    (17) expr -> LBRACKET EQ expr expr . RBRACKET
+
+    RBRACKET        shift and go to state 101
+
+
+state 78
+
+    (18) expr -> LBRACKET NE expr expr . RBRACKET
+
+    RBRACKET        shift and go to state 102
+
+
+state 79
+
+    (19) expr -> LBRACKET LT expr expr . RBRACKET
+
+    RBRACKET        shift and go to state 103
+
+
+state 80
+
+    (20) expr -> LBRACKET LE expr expr . RBRACKET
+
+    RBRACKET        shift and go to state 104
+
+
+state 81
+
+    (21) expr -> LBRACKET GT expr expr . RBRACKET
+
+    RBRACKET        shift and go to state 105
+
+
+state 82
+
+    (22) expr -> LBRACKET GE expr expr . RBRACKET
+
+    RBRACKET        shift and go to state 106
+
+
+state 83
+
+    (23) expr -> LBRACKET PLUS expr expr . RBRACKET
+
+    RBRACKET        shift and go to state 107
+
+
+state 84
+
+    (24) expr -> LBRACKET MINUS expr expr . RBRACKET
+
+    RBRACKET        shift and go to state 108
+
+
+state 85
+
+    (25) expr -> LBRACKET MULTIPLY expr expr . RBRACKET
+
+    RBRACKET        shift and go to state 109
+
+
+state 86
+
+    (26) expr -> LBRACKET DIVIDE expr expr . RBRACKET
+
+    RBRACKET        shift and go to state 110
+
+
+state 87
+
+    (36) vardef -> LBRACKET . NAME expr RBRACKET
+
+    NAME            shift and go to state 111
+
+
+state 88
+
+    (27) expr -> LBRACKET SEQ LBRACKET vardefs . RBRACKET exprs RBRACKET
+    (34) vardefs -> vardefs . vardef
+    (36) vardef -> . LBRACKET NAME expr RBRACKET
+
+    RBRACKET        shift and go to state 112
+    LBRACKET        shift and go to state 87
+
+    vardef                         shift and go to state 113
+
+state 89
+
+    (28) expr -> LBRACKET SEQ LBRACKET RBRACKET . exprs RBRACKET
+    (48) exprs -> . exprs expr
+    (49) exprs -> . expr
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    exprs                          shift and go to state 114
+    expr                           shift and go to state 47
+
+state 90
+
+    (35) vardefs -> vardef .
+
+    RBRACKET        reduce using rule 35 (vardefs -> vardef .)
+    LBRACKET        reduce using rule 35 (vardefs -> vardef .)
+
+
+state 91
+
+    (32) comp_clause -> LBRACKET . FOR NAME IN expr RBRACKET
+    (33) comp_clause -> LBRACKET . WHEN expr RBRACKET
+
+    FOR             shift and go to state 115
+    WHEN            shift and go to state 116
+
+
+state 92
+
+    (29) expr -> LBRACKET COMP expr comp_clauses . RBRACKET
+    (30) comp_clauses -> comp_clauses . comp_clause
+    (32) comp_clause -> . LBRACKET FOR NAME IN expr RBRACKET
+    (33) comp_clause -> . LBRACKET WHEN expr RBRACKET
+
+    RBRACKET        shift and go to state 117
+    LBRACKET        shift and go to state 91
+
+    comp_clause                    shift and go to state 118
+
+state 93
+
+    (31) comp_clauses -> comp_clause .
+
+    RBRACKET        reduce using rule 31 (comp_clauses -> comp_clause .)
+    LBRACKET        reduce using rule 31 (comp_clauses -> comp_clause .)
+
+
+state 94
+
+    (38) expr -> LBRACKET LAMBDA LBRACKET lambda_params . RBRACKET expr RBRACKET
+
+    RBRACKET        shift and go to state 119
+
+
+state 95
+
+    (39) lambda_params -> empty .
+
+    RBRACKET        reduce using rule 39 (lambda_params -> empty .)
+
+
+state 96
+
+    (40) lambda_params -> params .
+    (6) params -> params . NAME
+
+    RBRACKET        reduce using rule 40 (lambda_params -> params .)
+    NAME            shift and go to state 12
+
+
+state 97
+
+    (8) expr -> LBRACKET IF expr expr expr . RBRACKET
+
+    RBRACKET        shift and go to state 120
+
+
+state 98
+
+    (13) catch_clause -> LBRACKET CATCH . STRING expr RBRACKET
+
+    STRING          shift and go to state 121
+
+
+state 99
+
+    (10) expr -> LBRACKET TRY expr catch_clauses RBRACKET .
+
+    RBRACKET        reduce using rule 10 (expr -> LBRACKET TRY expr catch_clauses RBRACKET .)
+    LBRACKET        reduce using rule 10 (expr -> LBRACKET TRY expr catch_clauses RBRACKET .)
+    HASH_T          reduce using rule 10 (expr -> LBRACKET TRY expr catch_clauses RBRACKET .)
+    HASH_F          reduce using rule 10 (expr -> LBRACKET TRY expr catch_clauses RBRACKET .)
+    LBRACE          reduce using rule 10 (expr -> LBRACKET TRY expr catch_clauses RBRACKET .)
+    NUMBER          reduce using rule 10 (expr -> LBRACKET TRY expr catch_clauses RBRACKET .)
+    STRING          reduce using rule 10 (expr -> LBRACKET TRY expr catch_clauses RBRACKET .)
+    NAME            reduce using rule 10 (expr -> LBRACKET TRY expr catch_clauses RBRACKET .)
+    RBRACE          reduce using rule 10 (expr -> LBRACKET TRY expr catch_clauses RBRACKET .)
+
+
+state 100
+
+    (11) catch_clauses -> catch_clauses catch_clause .
+
+    RBRACKET        reduce using rule 11 (catch_clauses -> catch_clauses catch_clause .)
+    LBRACKET        reduce using rule 11 (catch_clauses -> catch_clauses catch_clause .)
+
+
+state 101
+
+    (17) expr -> LBRACKET EQ expr expr RBRACKET .
+
+    RBRACKET        reduce using rule 17 (expr -> LBRACKET EQ expr expr RBRACKET .)
+    LBRACKET        reduce using rule 17 (expr -> LBRACKET EQ expr expr RBRACKET .)
+    HASH_T          reduce using rule 17 (expr -> LBRACKET EQ expr expr RBRACKET .)
+    HASH_F          reduce using rule 17 (expr -> LBRACKET EQ expr expr RBRACKET .)
+    LBRACE          reduce using rule 17 (expr -> LBRACKET EQ expr expr RBRACKET .)
+    NUMBER          reduce using rule 17 (expr -> LBRACKET EQ expr expr RBRACKET .)
+    STRING          reduce using rule 17 (expr -> LBRACKET EQ expr expr RBRACKET .)
+    NAME            reduce using rule 17 (expr -> LBRACKET EQ expr expr RBRACKET .)
+    RBRACE          reduce using rule 17 (expr -> LBRACKET EQ expr expr RBRACKET .)
+
+
+state 102
+
+    (18) expr -> LBRACKET NE expr expr RBRACKET .
+
+    RBRACKET        reduce using rule 18 (expr -> LBRACKET NE expr expr RBRACKET .)
+    LBRACKET        reduce using rule 18 (expr -> LBRACKET NE expr expr RBRACKET .)
+    HASH_T          reduce using rule 18 (expr -> LBRACKET NE expr expr RBRACKET .)
+    HASH_F          reduce using rule 18 (expr -> LBRACKET NE expr expr RBRACKET .)
+    LBRACE          reduce using rule 18 (expr -> LBRACKET NE expr expr RBRACKET .)
+    NUMBER          reduce using rule 18 (expr -> LBRACKET NE expr expr RBRACKET .)
+    STRING          reduce using rule 18 (expr -> LBRACKET NE expr expr RBRACKET .)
+    NAME            reduce using rule 18 (expr -> LBRACKET NE expr expr RBRACKET .)
+    RBRACE          reduce using rule 18 (expr -> LBRACKET NE expr expr RBRACKET .)
+
+
+state 103
+
+    (19) expr -> LBRACKET LT expr expr RBRACKET .
+
+    RBRACKET        reduce using rule 19 (expr -> LBRACKET LT expr expr RBRACKET .)
+    LBRACKET        reduce using rule 19 (expr -> LBRACKET LT expr expr RBRACKET .)
+    HASH_T          reduce using rule 19 (expr -> LBRACKET LT expr expr RBRACKET .)
+    HASH_F          reduce using rule 19 (expr -> LBRACKET LT expr expr RBRACKET .)
+    LBRACE          reduce using rule 19 (expr -> LBRACKET LT expr expr RBRACKET .)
+    NUMBER          reduce using rule 19 (expr -> LBRACKET LT expr expr RBRACKET .)
+    STRING          reduce using rule 19 (expr -> LBRACKET LT expr expr RBRACKET .)
+    NAME            reduce using rule 19 (expr -> LBRACKET LT expr expr RBRACKET .)
+    RBRACE          reduce using rule 19 (expr -> LBRACKET LT expr expr RBRACKET .)
+
+
+state 104
+
+    (20) expr -> LBRACKET LE expr expr RBRACKET .
+
+    RBRACKET        reduce using rule 20 (expr -> LBRACKET LE expr expr RBRACKET .)
+    LBRACKET        reduce using rule 20 (expr -> LBRACKET LE expr expr RBRACKET .)
+    HASH_T          reduce using rule 20 (expr -> LBRACKET LE expr expr RBRACKET .)
+    HASH_F          reduce using rule 20 (expr -> LBRACKET LE expr expr RBRACKET .)
+    LBRACE          reduce using rule 20 (expr -> LBRACKET LE expr expr RBRACKET .)
+    NUMBER          reduce using rule 20 (expr -> LBRACKET LE expr expr RBRACKET .)
+    STRING          reduce using rule 20 (expr -> LBRACKET LE expr expr RBRACKET .)
+    NAME            reduce using rule 20 (expr -> LBRACKET LE expr expr RBRACKET .)
+    RBRACE          reduce using rule 20 (expr -> LBRACKET LE expr expr RBRACKET .)
+
+
+state 105
+
+    (21) expr -> LBRACKET GT expr expr RBRACKET .
+
+    RBRACKET        reduce using rule 21 (expr -> LBRACKET GT expr expr RBRACKET .)
+    LBRACKET        reduce using rule 21 (expr -> LBRACKET GT expr expr RBRACKET .)
+    HASH_T          reduce using rule 21 (expr -> LBRACKET GT expr expr RBRACKET .)
+    HASH_F          reduce using rule 21 (expr -> LBRACKET GT expr expr RBRACKET .)
+    LBRACE          reduce using rule 21 (expr -> LBRACKET GT expr expr RBRACKET .)
+    NUMBER          reduce using rule 21 (expr -> LBRACKET GT expr expr RBRACKET .)
+    STRING          reduce using rule 21 (expr -> LBRACKET GT expr expr RBRACKET .)
+    NAME            reduce using rule 21 (expr -> LBRACKET GT expr expr RBRACKET .)
+    RBRACE          reduce using rule 21 (expr -> LBRACKET GT expr expr RBRACKET .)
+
+
+state 106
+
+    (22) expr -> LBRACKET GE expr expr RBRACKET .
+
+    RBRACKET        reduce using rule 22 (expr -> LBRACKET GE expr expr RBRACKET .)
+    LBRACKET        reduce using rule 22 (expr -> LBRACKET GE expr expr RBRACKET .)
+    HASH_T          reduce using rule 22 (expr -> LBRACKET GE expr expr RBRACKET .)
+    HASH_F          reduce using rule 22 (expr -> LBRACKET GE expr expr RBRACKET .)
+    LBRACE          reduce using rule 22 (expr -> LBRACKET GE expr expr RBRACKET .)
+    NUMBER          reduce using rule 22 (expr -> LBRACKET GE expr expr RBRACKET .)
+    STRING          reduce using rule 22 (expr -> LBRACKET GE expr expr RBRACKET .)
+    NAME            reduce using rule 22 (expr -> LBRACKET GE expr expr RBRACKET .)
+    RBRACE          reduce using rule 22 (expr -> LBRACKET GE expr expr RBRACKET .)
+
+
+state 107
+
+    (23) expr -> LBRACKET PLUS expr expr RBRACKET .
+
+    RBRACKET        reduce using rule 23 (expr -> LBRACKET PLUS expr expr RBRACKET .)
+    LBRACKET        reduce using rule 23 (expr -> LBRACKET PLUS expr expr RBRACKET .)
+    HASH_T          reduce using rule 23 (expr -> LBRACKET PLUS expr expr RBRACKET .)
+    HASH_F          reduce using rule 23 (expr -> LBRACKET PLUS expr expr RBRACKET .)
+    LBRACE          reduce using rule 23 (expr -> LBRACKET PLUS expr expr RBRACKET .)
+    NUMBER          reduce using rule 23 (expr -> LBRACKET PLUS expr expr RBRACKET .)
+    STRING          reduce using rule 23 (expr -> LBRACKET PLUS expr expr RBRACKET .)
+    NAME            reduce using rule 23 (expr -> LBRACKET PLUS expr expr RBRACKET .)
+    RBRACE          reduce using rule 23 (expr -> LBRACKET PLUS expr expr RBRACKET .)
+
+
+state 108
+
+    (24) expr -> LBRACKET MINUS expr expr RBRACKET .
+
+    RBRACKET        reduce using rule 24 (expr -> LBRACKET MINUS expr expr RBRACKET .)
+    LBRACKET        reduce using rule 24 (expr -> LBRACKET MINUS expr expr RBRACKET .)
+    HASH_T          reduce using rule 24 (expr -> LBRACKET MINUS expr expr RBRACKET .)
+    HASH_F          reduce using rule 24 (expr -> LBRACKET MINUS expr expr RBRACKET .)
+    LBRACE          reduce using rule 24 (expr -> LBRACKET MINUS expr expr RBRACKET .)
+    NUMBER          reduce using rule 24 (expr -> LBRACKET MINUS expr expr RBRACKET .)
+    STRING          reduce using rule 24 (expr -> LBRACKET MINUS expr expr RBRACKET .)
+    NAME            reduce using rule 24 (expr -> LBRACKET MINUS expr expr RBRACKET .)
+    RBRACE          reduce using rule 24 (expr -> LBRACKET MINUS expr expr RBRACKET .)
+
+
+state 109
+
+    (25) expr -> LBRACKET MULTIPLY expr expr RBRACKET .
+
+    RBRACKET        reduce using rule 25 (expr -> LBRACKET MULTIPLY expr expr RBRACKET .)
+    LBRACKET        reduce using rule 25 (expr -> LBRACKET MULTIPLY expr expr RBRACKET .)
+    HASH_T          reduce using rule 25 (expr -> LBRACKET MULTIPLY expr expr RBRACKET .)
+    HASH_F          reduce using rule 25 (expr -> LBRACKET MULTIPLY expr expr RBRACKET .)
+    LBRACE          reduce using rule 25 (expr -> LBRACKET MULTIPLY expr expr RBRACKET .)
+    NUMBER          reduce using rule 25 (expr -> LBRACKET MULTIPLY expr expr RBRACKET .)
+    STRING          reduce using rule 25 (expr -> LBRACKET MULTIPLY expr expr RBRACKET .)
+    NAME            reduce using rule 25 (expr -> LBRACKET MULTIPLY expr expr RBRACKET .)
+    RBRACE          reduce using rule 25 (expr -> LBRACKET MULTIPLY expr expr RBRACKET .)
+
+
+state 110
+
+    (26) expr -> LBRACKET DIVIDE expr expr RBRACKET .
+
+    RBRACKET        reduce using rule 26 (expr -> LBRACKET DIVIDE expr expr RBRACKET .)
+    LBRACKET        reduce using rule 26 (expr -> LBRACKET DIVIDE expr expr RBRACKET .)
+    HASH_T          reduce using rule 26 (expr -> LBRACKET DIVIDE expr expr RBRACKET .)
+    HASH_F          reduce using rule 26 (expr -> LBRACKET DIVIDE expr expr RBRACKET .)
+    LBRACE          reduce using rule 26 (expr -> LBRACKET DIVIDE expr expr RBRACKET .)
+    NUMBER          reduce using rule 26 (expr -> LBRACKET DIVIDE expr expr RBRACKET .)
+    STRING          reduce using rule 26 (expr -> LBRACKET DIVIDE expr expr RBRACKET .)
+    NAME            reduce using rule 26 (expr -> LBRACKET DIVIDE expr expr RBRACKET .)
+    RBRACE          reduce using rule 26 (expr -> LBRACKET DIVIDE expr expr RBRACKET .)
+
+
+state 111
+
+    (36) vardef -> LBRACKET NAME . expr RBRACKET
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    expr                           shift and go to state 122
+
+state 112
+
+    (27) expr -> LBRACKET SEQ LBRACKET vardefs RBRACKET . exprs RBRACKET
+    (48) exprs -> . exprs expr
+    (49) exprs -> . expr
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    exprs                          shift and go to state 123
+    expr                           shift and go to state 47
+
+state 113
+
+    (34) vardefs -> vardefs vardef .
+
+    RBRACKET        reduce using rule 34 (vardefs -> vardefs vardef .)
+    LBRACKET        reduce using rule 34 (vardefs -> vardefs vardef .)
+
+
+state 114
+
+    (28) expr -> LBRACKET SEQ LBRACKET RBRACKET exprs . RBRACKET
+    (48) exprs -> exprs . expr
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    RBRACKET        shift and go to state 124
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    expr                           shift and go to state 71
+
+state 115
+
+    (32) comp_clause -> LBRACKET FOR . NAME IN expr RBRACKET
+
+    NAME            shift and go to state 125
+
+
+state 116
+
+    (33) comp_clause -> LBRACKET WHEN . expr RBRACKET
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    expr                           shift and go to state 126
+
+state 117
+
+    (29) expr -> LBRACKET COMP expr comp_clauses RBRACKET .
+
+    RBRACKET        reduce using rule 29 (expr -> LBRACKET COMP expr comp_clauses RBRACKET .)
+    LBRACKET        reduce using rule 29 (expr -> LBRACKET COMP expr comp_clauses RBRACKET .)
+    HASH_T          reduce using rule 29 (expr -> LBRACKET COMP expr comp_clauses RBRACKET .)
+    HASH_F          reduce using rule 29 (expr -> LBRACKET COMP expr comp_clauses RBRACKET .)
+    LBRACE          reduce using rule 29 (expr -> LBRACKET COMP expr comp_clauses RBRACKET .)
+    NUMBER          reduce using rule 29 (expr -> LBRACKET COMP expr comp_clauses RBRACKET .)
+    STRING          reduce using rule 29 (expr -> LBRACKET COMP expr comp_clauses RBRACKET .)
+    NAME            reduce using rule 29 (expr -> LBRACKET COMP expr comp_clauses RBRACKET .)
+    RBRACE          reduce using rule 29 (expr -> LBRACKET COMP expr comp_clauses RBRACKET .)
+
+
+state 118
+
+    (30) comp_clauses -> comp_clauses comp_clause .
+
+    RBRACKET        reduce using rule 30 (comp_clauses -> comp_clauses comp_clause .)
+    LBRACKET        reduce using rule 30 (comp_clauses -> comp_clauses comp_clause .)
+
+
+state 119
+
+    (38) expr -> LBRACKET LAMBDA LBRACKET lambda_params RBRACKET . expr RBRACKET
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    expr                           shift and go to state 127
+
+state 120
+
+    (8) expr -> LBRACKET IF expr expr expr RBRACKET .
+
+    RBRACKET        reduce using rule 8 (expr -> LBRACKET IF expr expr expr RBRACKET .)
+    LBRACKET        reduce using rule 8 (expr -> LBRACKET IF expr expr expr RBRACKET .)
+    HASH_T          reduce using rule 8 (expr -> LBRACKET IF expr expr expr RBRACKET .)
+    HASH_F          reduce using rule 8 (expr -> LBRACKET IF expr expr expr RBRACKET .)
+    LBRACE          reduce using rule 8 (expr -> LBRACKET IF expr expr expr RBRACKET .)
+    NUMBER          reduce using rule 8 (expr -> LBRACKET IF expr expr expr RBRACKET .)
+    STRING          reduce using rule 8 (expr -> LBRACKET IF expr expr expr RBRACKET .)
+    NAME            reduce using rule 8 (expr -> LBRACKET IF expr expr expr RBRACKET .)
+    RBRACE          reduce using rule 8 (expr -> LBRACKET IF expr expr expr RBRACKET .)
+
+
+state 121
+
+    (13) catch_clause -> LBRACKET CATCH STRING . expr RBRACKET
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    expr                           shift and go to state 128
+
+state 122
+
+    (36) vardef -> LBRACKET NAME expr . RBRACKET
+
+    RBRACKET        shift and go to state 129
+
+
+state 123
+
+    (27) expr -> LBRACKET SEQ LBRACKET vardefs RBRACKET exprs . RBRACKET
+    (48) exprs -> exprs . expr
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    RBRACKET        shift and go to state 130
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    expr                           shift and go to state 71
+
+state 124
+
+    (28) expr -> LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET .
+
+    RBRACKET        reduce using rule 28 (expr -> LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET .)
+    LBRACKET        reduce using rule 28 (expr -> LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET .)
+    HASH_T          reduce using rule 28 (expr -> LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET .)
+    HASH_F          reduce using rule 28 (expr -> LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET .)
+    LBRACE          reduce using rule 28 (expr -> LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET .)
+    NUMBER          reduce using rule 28 (expr -> LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET .)
+    STRING          reduce using rule 28 (expr -> LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET .)
+    NAME            reduce using rule 28 (expr -> LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET .)
+    RBRACE          reduce using rule 28 (expr -> LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET .)
+
+
+state 125
+
+    (32) comp_clause -> LBRACKET FOR NAME . IN expr RBRACKET
+
+    IN              shift and go to state 131
+
+
+state 126
+
+    (33) comp_clause -> LBRACKET WHEN expr . RBRACKET
+
+    RBRACKET        shift and go to state 132
+
+
+state 127
+
+    (38) expr -> LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr . RBRACKET
+
+    RBRACKET        shift and go to state 133
+
+
+state 128
+
+    (13) catch_clause -> LBRACKET CATCH STRING expr . RBRACKET
+
+    RBRACKET        shift and go to state 134
+
+
+state 129
+
+    (36) vardef -> LBRACKET NAME expr RBRACKET .
+
+    RBRACKET        reduce using rule 36 (vardef -> LBRACKET NAME expr RBRACKET .)
+    LBRACKET        reduce using rule 36 (vardef -> LBRACKET NAME expr RBRACKET .)
+
+
+state 130
+
+    (27) expr -> LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET .
+
+    RBRACKET        reduce using rule 27 (expr -> LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET .)
+    LBRACKET        reduce using rule 27 (expr -> LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET .)
+    HASH_T          reduce using rule 27 (expr -> LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET .)
+    HASH_F          reduce using rule 27 (expr -> LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET .)
+    LBRACE          reduce using rule 27 (expr -> LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET .)
+    NUMBER          reduce using rule 27 (expr -> LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET .)
+    STRING          reduce using rule 27 (expr -> LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET .)
+    NAME            reduce using rule 27 (expr -> LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET .)
+    RBRACE          reduce using rule 27 (expr -> LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET .)
+
+
+state 131
+
+    (32) comp_clause -> LBRACKET FOR NAME IN . expr RBRACKET
+    (8) expr -> . LBRACKET IF expr expr expr RBRACKET
+    (9) expr -> . LBRACKET BANG expr RBRACKET
+    (10) expr -> . LBRACKET TRY expr catch_clauses RBRACKET
+    (14) expr -> . LBRACKET THROW expr RBRACKET
+    (15) expr -> . HASH_T
+    (16) expr -> . HASH_F
+    (17) expr -> . LBRACKET EQ expr expr RBRACKET
+    (18) expr -> . LBRACKET NE expr expr RBRACKET
+    (19) expr -> . LBRACKET LT expr expr RBRACKET
+    (20) expr -> . LBRACKET LE expr expr RBRACKET
+    (21) expr -> . LBRACKET GT expr expr RBRACKET
+    (22) expr -> . LBRACKET GE expr expr RBRACKET
+    (23) expr -> . LBRACKET PLUS expr expr RBRACKET
+    (24) expr -> . LBRACKET MINUS expr expr RBRACKET
+    (25) expr -> . LBRACKET MULTIPLY expr expr RBRACKET
+    (26) expr -> . LBRACKET DIVIDE expr expr RBRACKET
+    (27) expr -> . LBRACKET SEQ LBRACKET vardefs RBRACKET exprs RBRACKET
+    (28) expr -> . LBRACKET SEQ LBRACKET RBRACKET exprs RBRACKET
+    (29) expr -> . LBRACKET COMP expr comp_clauses RBRACKET
+    (38) expr -> . LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET
+    (41) expr -> . LBRACE RBRACE
+    (44) expr -> . LBRACE list_exprs RBRACE
+    (45) expr -> . LBRACKET expr call_args RBRACKET
+    (50) expr -> . NUMBER
+    (51) expr -> . STRING
+    (52) expr -> . NAME
+
+    LBRACKET        shift and go to state 14
+    HASH_T          shift and go to state 17
+    HASH_F          shift and go to state 18
+    LBRACE          shift and go to state 19
+    NUMBER          shift and go to state 20
+    STRING          shift and go to state 21
+    NAME            shift and go to state 15
+
+    expr                           shift and go to state 135
+
+state 132
+
+    (33) comp_clause -> LBRACKET WHEN expr RBRACKET .
+
+    RBRACKET        reduce using rule 33 (comp_clause -> LBRACKET WHEN expr RBRACKET .)
+    LBRACKET        reduce using rule 33 (comp_clause -> LBRACKET WHEN expr RBRACKET .)
+
+
+state 133
+
+    (38) expr -> LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET .
+
+    RBRACKET        reduce using rule 38 (expr -> LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET .)
+    LBRACKET        reduce using rule 38 (expr -> LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET .)
+    HASH_T          reduce using rule 38 (expr -> LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET .)
+    HASH_F          reduce using rule 38 (expr -> LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET .)
+    LBRACE          reduce using rule 38 (expr -> LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET .)
+    NUMBER          reduce using rule 38 (expr -> LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET .)
+    STRING          reduce using rule 38 (expr -> LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET .)
+    NAME            reduce using rule 38 (expr -> LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET .)
+    RBRACE          reduce using rule 38 (expr -> LBRACKET LAMBDA LBRACKET lambda_params RBRACKET expr RBRACKET .)
+
+
+state 134
+
+    (13) catch_clause -> LBRACKET CATCH STRING expr RBRACKET .
+
+    RBRACKET        reduce using rule 13 (catch_clause -> LBRACKET CATCH STRING expr RBRACKET .)
+    LBRACKET        reduce using rule 13 (catch_clause -> LBRACKET CATCH STRING expr RBRACKET .)
+
+
+state 135
+
+    (32) comp_clause -> LBRACKET FOR NAME IN expr . RBRACKET
+
+    RBRACKET        shift and go to state 136
+
+
+state 136
+
+    (32) comp_clause -> LBRACKET FOR NAME IN expr RBRACKET .
+
+    RBRACKET        reduce using rule 32 (comp_clause -> LBRACKET FOR NAME IN expr RBRACKET .)
+    LBRACKET        reduce using rule 32 (comp_clause -> LBRACKET FOR NAME IN expr RBRACKET .)
+

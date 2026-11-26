@@ -1,0 +1,7 @@
+[func main [] [print [comp [+ x [+ y z]] [for x in {1 2 3}] [for y in {10 20}] [for z in {1 2}] [when [> x 1]] [when [== y 20]]]]]
+
+/*
+*OUT*
+{23 24 24 25}
+*OUT*
+*/

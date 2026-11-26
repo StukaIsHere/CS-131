@@ -1,0 +1,16 @@
+[func main []
+  [try
+    [print [comp [[lambda [z] z] x]
+      [for x in {1 2 3}]
+      [when [< x 0]]
+      [when [throw "should-not-run"]]
+    ]]
+    [catch "should-not-run" [print "bad"]]
+  ]
+]
+
+/*
+*OUT*
+{}
+*OUT*
+*/

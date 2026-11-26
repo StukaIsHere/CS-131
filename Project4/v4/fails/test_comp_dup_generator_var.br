@@ -1,0 +1,7 @@
+[func main [] [print [comp [[lambda [z] z] x] [for x in {1}] [for x in {2}]]]]
+
+/*
+*OUT*
+ErrorType.NAME_ERROR
+*OUT*
+*/

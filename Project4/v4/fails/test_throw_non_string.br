@@ -1,0 +1,12 @@
+[func main []
+  [try
+    [throw 42]
+    [catch "x" [print "no"]]
+  ]
+]
+
+/*
+*OUT*
+ErrorType.TYPE_ERROR
+*OUT*
+*/

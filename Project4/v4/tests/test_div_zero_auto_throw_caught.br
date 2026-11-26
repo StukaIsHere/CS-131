@@ -1,0 +1,15 @@
+[func main []
+  [try
+    [seq []
+      [print "before"]
+      [print [/ 10 0]]
+      [print "after"]]
+    [catch "div-by-zero" [print "caught div zero"]]]
+]
+
+/*
+*OUT*
+before
+caught div zero
+*OUT*
+*/

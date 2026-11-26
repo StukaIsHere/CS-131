@@ -1,0 +1,17 @@
+[func main []
+  [try
+    [seq []
+      [print "before"]
+      [throw "stop"]
+      [print "after"]
+    ]
+    [catch "stop" [print "handled"]]
+  ]
+]
+
+/*
+*OUT*
+before
+handled
+*OUT*
+*/

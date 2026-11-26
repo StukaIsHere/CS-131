@@ -1,0 +1,12 @@
+/* Later initializers use earlier locals; a returned lambda retains those locals. */
+
+[func make []
+  [seq [[a 5] [b [* a 2]] [f [lambda [] b]]]
+    f]]
+[func main [] [print [[make]]]]
+
+/*
+*OUT*
+10
+*OUT*
+*/

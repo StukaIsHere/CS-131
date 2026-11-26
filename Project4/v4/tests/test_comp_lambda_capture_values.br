@@ -1,0 +1,13 @@
+[func main []
+  [seq [[fns [comp [[lambda [x] [lambda [] x]] x] [for x in {7 8}]]]]
+    [print [[car fns]]]
+    [print [[car [cdr fns]]]]
+  ]
+]
+
+/*
+*OUT*
+7
+8
+*OUT*
+*/

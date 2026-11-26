@@ -1,0 +1,12 @@
+[func main []
+  [print [try
+    [+ 1 2]
+    [catch "unused" 99]
+  ]]
+]
+
+/*
+*OUT*
+3
+*OUT*
+*/

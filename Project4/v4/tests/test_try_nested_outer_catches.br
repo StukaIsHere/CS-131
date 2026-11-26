@@ -1,0 +1,15 @@
+[func main []
+  [try
+    [try
+      [throw "outer-only"]
+      [catch "inner" [print "inner catch"]]
+    ]
+    [catch "outer-only" [print "outer catch"]]
+  ]
+]
+
+/*
+*OUT*
+outer catch
+*OUT*
+*/

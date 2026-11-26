@@ -1,0 +1,8 @@
+[func dbl [x] [+ x x]]
+[func main [] [print [comp [dbl x] [for x in {1 2 3}]]]]
+
+/*
+*OUT*
+{2 4 6}
+*OUT*
+*/

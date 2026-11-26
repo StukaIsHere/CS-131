@@ -1,0 +1,14 @@
+[func main []
+  [seq [[x {10 20}]]
+    [print [comp [+ x y]
+      [for x in {1 2}]
+      [for y in x]
+    ]]
+  ]
+]
+
+/*
+*OUT*
+{11 21 12 22}
+*OUT*
+*/

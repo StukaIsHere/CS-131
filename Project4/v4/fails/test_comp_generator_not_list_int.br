@@ -1,0 +1,7 @@
+[func main [] [print [comp [[lambda [z] z] x] [for x in 5]]]]
+
+/*
+*OUT*
+ErrorType.TYPE_ERROR
+*OUT*
+*/

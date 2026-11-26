@@ -1,0 +1,14 @@
+[func inc [x] [+ x 1]]
+
+[func main []
+  [print [comp [f x]
+    [for f in {inc [lambda [n] [* n 10]]}]
+    [for x in {2 3}]
+  ]]
+]
+
+/*
+*OUT*
+{3 4 20 30}
+*OUT*
+*/

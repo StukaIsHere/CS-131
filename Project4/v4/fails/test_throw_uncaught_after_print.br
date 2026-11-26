@@ -1,0 +1,13 @@
+[func main []
+  [seq []
+    [print "printed first"]
+    [throw "boom"]
+  ]
+]
+
+/*
+*OUT*
+printed first
+ErrorType.FAULT_ERROR
+*OUT*
+*/

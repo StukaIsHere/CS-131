@@ -1,0 +1,12 @@
+[func main []
+  [try
+    [throw "boom"]
+    [catch "boom" [print "caught boom"]]
+  ]
+]
+
+/*
+*OUT*
+caught boom
+*OUT*
+*/
