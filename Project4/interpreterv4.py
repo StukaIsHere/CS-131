@@ -2,6 +2,11 @@ import operator
 from brewparse import parse_program
 from intbase import InterpreterBase, ErrorType
 
+class CustomException(Exception):
+    def __init__(self, message):
+        super().__init__()
+        self.message = message
+
 class Interpreter(InterpreterBase):
     MATH_OPERATION = {
         "+": operator.add,
@@ -30,10 +35,10 @@ class Interpreter(InterpreterBase):
         # Every time there is new call to a user defined function, it's swaps to a new stack
         # (and also addes a new scope). Think of it like this: whenever we make a call to a
         # new function, we're no longer operating in the same realm as the previous function.
-        # This makes sennse if we have lots of coding experience because remember that in
+        # This makes sense if we have lots of coding experience because remember that in
         # user defined functions, we can only access parameter values and variables we define
         # in the function.
-        self.variable_stack = []
+        self.variable_stack = [[]]
 
         # Parse source program
         ast = parse_program(program)
@@ -73,9 +78,12 @@ class Interpreter(InterpreterBase):
         if "main" not in self.functions or 0 not in self.functions.get("main"):
             super().error(ErrorType.NAME_ERROR, "main function not found")
 
-        # Evaluate body
+        # Evaluate body, raise FaultError if there is an uncaught exception
         body_node = self.functions.get("main").get(0).get("body")
-        self.eval_expr(body_node)
+        try:
+            self.eval_expr(body_node)
+        except CustomException as e:
+            super().error(ErrorType.FAULT_ERROR, "Exception " + str(e.message) + "not caught")
 
 
     def eval_expr(self, expr):
@@ -98,6 +106,10 @@ class Interpreter(InterpreterBase):
                 return self.eval_not(expr)
             case InterpreterBase.LAMBDA_NODE:
                 return self.eval_lambda(expr)
+            case InterpreterBase.TRY_NODE:
+                return self.eval_try(expr)
+            case InterpreterBase.THROW_NODE:
+                return self.eval_throw(expr)
             case _:
                 super().error(ErrorType.FAULT_ERROR, "ast is unable to define type of node")
 
@@ -117,7 +129,7 @@ class Interpreter(InterpreterBase):
 
         # Shadowing: If there is a local variable defined with the same name as a user defined
         # function, then use the local variable instead.
-        for scope in self.variable_stack:
+        for scope in self.variable_stack[-1]:
             if func_name in scope:
                 return self.eval_func_then_call(func_fn_check, arg_values)
 
@@ -206,7 +218,7 @@ class Interpreter(InterpreterBase):
                 if type(arg_values[0]) is int and type(arg_values[1]) is int:
                     return self.MATH_OPERATION["+"](arg_values[0], arg_values[1])
 
-                # Function, both are strings, concatenate both strings together
+                # Function: both are strings, concatenate both strings together
                 if type(arg_values[0]) is str and type(arg_values[1]) is str:
                     return arg_values[0] + arg_values[1]
 
@@ -225,7 +237,11 @@ class Interpreter(InterpreterBase):
                 if type(arg_values[0]) is not int or type(arg_values[1]) is not int:
                     super().error(ErrorType.TYPE_ERROR, "an arithemtic operand is not an integer")
 
-                return self.MATH_OPERATION[func_name](arg_values[0], arg_values[1])
+                # Automatically catches any divide by zero errors
+                try:
+                    return self.MATH_OPERATION[func_name](arg_values[0], arg_values[1])
+                except ZeroDivisionError:
+                    raise CustomException("div-by-zero")
 
             case "==" | "!=":
                 if len(arg_values) != 2:
@@ -353,11 +369,10 @@ class Interpreter(InterpreterBase):
                 for i in range(len(params)):
                     param_dict[params[i]] = arg_values[i]
 
-                # Move the scope
-                saved_scope = self.variable_stack
-                self.variable_stack = [captured_vars, param_dict]
+                # Append the new scope to the stack
+                self.variable_stack.append([captured_vars, param_dict])
                 final_result = self.eval_expr(body)
-                self.variable_stack = saved_scope
+                self.variable_stack.pop()
 
                 return final_result
 
@@ -382,12 +397,10 @@ class Interpreter(InterpreterBase):
         for i in range(len(defined_params)):
             param_dict[defined_params[i]] = arg_values[i]
 
-        # Move current scope out and replace with new scope, however keep curernt scope lifetime
-        # active
-        saved_scope = self.variable_stack
-        self.variable_stack = [param_dict]
+        # Append the new scope to the stack
+        self.variable_stack.append([param_dict])
         final_result = self.eval_expr(self.functions[func_name][len(defined_params)].get("body"))
-        self.variable_stack = saved_scope
+        self.variable_stack.pop()
         
         return final_result
 
@@ -396,7 +409,7 @@ class Interpreter(InterpreterBase):
         var_name = qname.get("name")
         
         # Check if var is defined in current or previous scope
-        for variables in reversed(self.variable_stack):
+        for variables in reversed(self.variable_stack[-1]):
             if var_name in variables:
                 return variables[var_name]
 
@@ -412,15 +425,15 @@ class Interpreter(InterpreterBase):
         var_name = vardef.get("name")
         
         # Check if var name is already defined
-        if var_name in self.variable_stack[-1]:
+        if var_name in self.variable_stack[-1][-1]:
             super().error(ErrorType.NAME_ERROR, "variable is already defined")
         
         # Define variable and its value
-        self.variable_stack[-1][var_name] = self.eval_expr(vardef.get("val"))
+        self.variable_stack[-1][-1][var_name] = self.eval_expr(vardef.get("val"))
     
     def eval_seq(self, seq):
         # Create a new scope for variables
-        self.variable_stack.append({})
+        self.variable_stack[-1].append({})
 
         # Evaluate all variable definitions
         for var_def_node in seq.get("vars"):
@@ -432,7 +445,7 @@ class Interpreter(InterpreterBase):
             result = self.eval_expr(expr)
 
         # About to exit scope, pop the current scope of variables
-        self.variable_stack.pop()
+        self.variable_stack[-1].pop()
 
         # Return the result of the last expression
         return result
@@ -487,8 +500,50 @@ class Interpreter(InterpreterBase):
 
         # Create a single merged dict of variables in scope (closure)
         captured_vars = {}
-        for scope in self.variable_stack:
+        for scope in self.variable_stack[-1]:
             for var in scope:
                 captured_vars[var] = scope[var]
 
         return ("lambda", param_list, captured_vars, lambda_node.get("body"))
+
+    def eval_try(self, try_node):
+        # Load all exceptions to check in this scope
+        exceptions_to_check = {}
+        for exception_hadling in try_node.get("catchers"):
+            exception, body = self.eval_catch(exception_hadling)
+            # First catch always wins
+            if exception in exceptions_to_check:
+                continue
+            exceptions_to_check[exception] = body
+
+        # Record the state of the stack before running try body
+        scope_length = len(self.variable_stack)
+        variable_length = len(self.variable_stack[-1])
+
+        # Run the try block
+        try:
+            return self.eval_expr(try_node.get("body"))
+        except CustomException as e:
+            # Restore the state of the stack
+            while (len(self.variable_stack) > scope_length):
+                self.variable_stack.pop()
+            while (len(self.variable_stack[-1]) > variable_length):
+                self.variable_stack[-1].pop()
+
+            # Now run exception check
+            if e.message in exceptions_to_check:
+                return self.eval_expr(exceptions_to_check[e.message])
+            else:
+                raise
+
+    def eval_catch(self, catch_node):
+        return (catch_node.get("tag"), catch_node.get("body"))
+
+    def eval_throw(self, throw_node):
+        thrown_value = self.eval_expr(throw_node.get("val"))
+
+        # Make sure the result is a string
+        if type(thrown_value) is not str:
+            super().error(ErrorType.TYPE_ERROR, "throw is given a value that is not string")
+
+        raise CustomException(thrown_value)
