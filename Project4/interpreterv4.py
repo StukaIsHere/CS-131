@@ -110,6 +110,8 @@ class Interpreter(InterpreterBase):
                 return self.eval_try(expr)
             case InterpreterBase.THROW_NODE:
                 return self.eval_throw(expr)
+            case InterpreterBase.COMP_NODE:
+                return self.eval_list_comp(expr)
             case _:
                 super().error(ErrorType.FAULT_ERROR, "ast is unable to define type of node")
 
@@ -547,3 +549,67 @@ class Interpreter(InterpreterBase):
             super().error(ErrorType.TYPE_ERROR, "throw is given a value that is not string")
 
         raise CustomException(thrown_value)
+
+    def eval_list_comp(self, comp_node):
+        # Create the source list
+        source = []
+        generator_lists = comp_node.get("generators")
+        gen_var_names = []
+
+        for generator_list in generator_lists:
+            # Check for generator variable name repeats
+            if generator_list.get("name") in gen_var_names:
+                super().error(ErrorType.NAME_ERROR, "A comprehension generator variable name is repeated")
+
+            # Check that a source does not evaluate to a non-list value
+            add_source_list = self.eval_expr(generator_list.get("val"))
+            if type(add_source_list) is not list:
+                super().error(ErrorType.TYPE_ERROR, "A comprehension generator source evaluates to non-list value")
+
+            source.append(add_source_list)
+            gen_var_names.append(generator_list.get("name"))
+
+        # Run the list comprehension helper
+        results = []
+        self.list_comp_helper(comp_node, [], source, results)
+        return results
+        
+    def list_comp_helper(self, comp_node, chosen, source, results):
+        # Case: we have not chosen a value for all variables 
+        if (len(chosen) < len(source)):
+            loop_level_list = source[len(chosen)]
+            for item in loop_level_list:
+                self.list_comp_helper(comp_node, chosen + [item], source, results)
+
+        # Case: we have chosen a value for all variables
+        else:
+            # Building the scope of variables
+            generator_dict = {}
+            generator_list = comp_node.get("generators")
+            for i in range(len(generator_list)):
+                generator_dict[generator_list[i].get("name")] = chosen[i]
+
+            self.variable_stack[-1].append(generator_dict)
+
+            # Run through all the guards
+            all_guards_passed = True
+            guards_list = comp_node.get("guards")
+
+            for guard in guards_list:
+                guard_result = self.eval_expr(guard)
+
+                # Guard experssion must evaluate to boolean
+                if type(guard_result) is not bool:
+                    super().error(ErrorType.TYPE_ERROR, "A guard expression does not evaluate to a boolean result")
+
+                # End this particular combination early if it doesn't satisfy all guards
+                elif not guard_result:
+                    all_guards_passed = False
+                    break
+
+            # Run output call if all guards pass
+            if all_guards_passed:
+                eval_result = self.eval_expr(comp_node.get("fn"))
+                results.append(eval_result)
+
+            self.variable_stack[-1].pop()
