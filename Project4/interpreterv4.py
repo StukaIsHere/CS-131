@@ -423,15 +423,16 @@ class Interpreter(InterpreterBase):
         super().error(ErrorType.NAME_ERROR, "variable was not defined")
 
     def eval_vardef(self, vardef):
-        # Get var name
-        var_name = vardef.get("name")
+        # Evaluate initialized value first
+        initialized_value = self.eval_expr(vardef.get("val"))
         
         # Check if var name is already defined
+        var_name = vardef.get("name")
         if var_name in self.variable_stack[-1][-1]:
             super().error(ErrorType.NAME_ERROR, "variable is already defined")
         
-        # Define variable and its value
-        self.variable_stack[-1][-1][var_name] = self.eval_expr(vardef.get("val"))
+        # Bind initialized value to variable
+        self.variable_stack[-1][-1][var_name] = initialized_value
     
     def eval_seq(self, seq):
         # Create a new scope for variables
